@@ -94,6 +94,7 @@
 
 .hero,
 .chapter {
+  --chapter-overlap: 14svh;
   --cursor-x: 50%;
   --cursor-y: 50%;
   --pointer-shift-x: 0px;
@@ -231,6 +232,8 @@
   gap: 0.65rem;
   letter-spacing: 0.09em;
   margin-top: 2.5rem;
+  /* The next chapter overlaps the hero. Reserve its fade below the link. */
+  margin-bottom: var(--chapter-overlap);
   padding-bottom: 0.5rem;
   text-transform: uppercase;
   transition: gap 180ms ease;
@@ -268,7 +271,7 @@
 }
 
 .chapter {
-  margin-top: -14svh;
+  margin-top: calc(-1 * var(--chapter-overlap));
   min-height: 114svh;
   -webkit-mask-image: linear-gradient(
     to bottom,
