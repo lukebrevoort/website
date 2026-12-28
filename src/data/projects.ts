@@ -23,7 +23,7 @@ export const projects: Project[] = [
     id: "14",
     title: "Foundry",
     description:
-      "A platform for comparing coding agents, harnesses and skill setups by correctness and cost per verified result.",
+      "I built a benchmarking platform for teams of 1–5 coding agents with configurable harnesses, independent grading and replayable traces.",
     technologies: ["Coding agents", "Benchmarking"],
     slug: "foundry",
     status: "in-progress",
@@ -37,7 +37,7 @@ export const projects: Project[] = [
     id: "13",
     title: "Blackbox",
     description:
-      "A Rust telemetry recorder for replaying simulated robot incidents offline and inspecting them visually.",
+      "I built a Rust recorder and offline replay tool to analyze robot telemetry visually, then validated the workflow in simulation.",
     technologies: ["Rust"],
     slug: "blackbox",
     status: "in-progress",
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     id: "12",
     title: "Folio",
     description:
-      "An iPad notebook focused on dependable ink, page and library navigation, editing and PDF workflows.",
+      "I built a native iPad notebook with PencilKit ink, page navigation and editing. I’m extending it to library and PDF workflows.",
     technologies: ["iPad", "PDF"],
     slug: "folio",
     status: "in-progress",
@@ -300,7 +300,7 @@ export const projects: Project[] = [
     id: "8",
     title: "SGA Finance Platform",
     description:
-      "A document-automation platform for Stevens SGA Finance that turns CampusGroups exports into review-ready weekly spreadsheets and Senate-ready budget-request presentations.",
+      "I automated weekly budget reports and Senate presentations for Stevens SGA, supporting oversight of $2.3M in funding.",
     technologies: [
       "Next.js",
       "TypeScript",

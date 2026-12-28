@@ -2,26 +2,26 @@ export const selectedWork = [
   {
     slug: "foundry",
     name: "Foundry",
-    headline: "What does a correct result cost?",
-    summary: "I compare coding agents with repeatable runs and independent checks.",
+    headline: "Benchmark coding agents.",
+    summary: "I built a platform to compare teams of 1–5 agents by cost per verified result.",
   },
   {
     slug: "sga-finance",
     name: "SGA Finance",
-    headline: "Make budgets legible.",
-    summary: "One export turns into weekly spreadsheets and slides for the Senate.",
+    headline: "Automate budget reporting.",
+    summary: "I turned one export into reports supporting oversight of $2.3M in funding.",
   },
   {
     slug: "blackbox",
     name: "Blackbox",
-    headline: "Rewind a robot incident.",
-    summary: "I built a Rust recorder to replay telemetry from simulated incidents.",
+    headline: "Replay robot telemetry.",
+    summary: "I built a Rust recorder to investigate simulated incidents offline.",
   },
   {
     slug: "folio",
     name: "Folio",
-    headline: "Where did I leave that note?",
-    summary: "An iPad notebook for writing by hand and finding your way back to the page.",
+    headline: "Write and revise on iPad.",
+    summary: "I integrated PencilKit ink, editing and page navigation in a native notebook.",
   },
 ] as const;
 

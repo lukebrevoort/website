@@ -8,7 +8,7 @@ export default function SGAFinancePage() {
   return (
     <CaseStudy
       slug="sga-finance"
-      introduction="I built a web app for Stevens SGA Finance that turns one CampusGroups export into a weekly review spreadsheet and a Senate presentation."
+      introduction="I built a TypeScript web app for Stevens SGA Finance to support oversight of $2.3M in funding. It generates a weekly review spreadsheet and Senate presentation from one CampusGroups export."
       caption="One request, two ways to review it."
       sections={[
         {
@@ -44,13 +44,14 @@ export default function SGAFinancePage() {
         },
         {
           id: "impact",
-          title: "What changed",
+          title: "Reporting impact",
           content: (
             <p>
-              Reviewers get consistent documents across committees and
-              semesters. The templates cut repetitive formatting and keep
-              the figures in both documents aligned. The team can run the
-              workflow in a browser without installing local tools.
+              I mapped both templates to the same request data. Finance
+              reviewers can reconcile line items in Sheets while senators see
+              the matching figures in Slides. The team prepares both documents
+              in a browser without retyping amounts or formatting each request
+              by hand.
             </p>
           ),
         },

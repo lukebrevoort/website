@@ -6,39 +6,40 @@ export default function BlackboxPage() {
   return (
     <CaseStudy
       slug="blackbox"
-      introduction="I built Blackbox in Rust so I could go back through a simulated robot incident and see what the telemetry showed as it unfolded."
+      introduction="I built Blackbox in Rust to record robot telemetry and replay incidents offline. I validated the recorder and visual analysis workflow in simulation."
       caption="Rewind an incident, one recording at a time."
       sections={[
         {
           id: "overview",
-          title: "What happened first?",
+          title: "Incident analysis",
           content: (
             <p>
-              When a robot behaves unexpectedly, the order of events matters. I
-              wanted to revisit the lead-up to an incident without having to
-              reproduce it live.
+              A robot’s final state can hide the sequence that led to a failure.
+              I wanted to inspect the moments before an incident without having
+              to reproduce the fault on demand.
             </p>
           ),
         },
         {
           id: "workflow",
-          title: "Record and replay",
+          title: "Capture and replay",
           content: (
             <p>
-              I built a recorder that captures robot telemetry and a way to replay
-              it offline. I can inspect the recording visually and revisit the
-              same sequence as questions come up.
+              I separated telemetry capture from visual analysis. The recorder
+              preserves the sequence of readings, and the replay tool lets me
+              revisit the same interval offline to see which signals changed
+              first.
             </p>
           ),
         },
         {
           id: "validation",
-          title: "Where I tested it",
+          title: "Simulation testing",
           content: (
             <p>
-              I developed and validated Blackbox using simulated robot incidents.
-              Physical hardware reliability and performance still need separate
-              testing.
+              I used simulated robot incidents to test the path from recording
+              to replay. Reliability and timing on physical robots still require
+              hardware testing.
             </p>
           ),
         },

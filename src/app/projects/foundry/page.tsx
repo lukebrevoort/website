@@ -6,29 +6,29 @@ export default function FoundryPage() {
   return (
     <CaseStudy
       slug="foundry"
-      introduction="I built Foundry to answer a practical question about coding agents. What does it cost to get a result that passes an independent check?"
+      introduction="I built Foundry to benchmark teams of 1–5 coding agents across different harnesses and skill configurations. It measures cost per independently verified result."
       caption="Follow a run from setup to verdict."
       sections={[
         {
           id: "overview",
-          title: "What changed?",
+          title: "Experiment design",
           content: (
             <p>
-              An agent, its harness and its skills can all change between runs. To
-              make a comparison meaningful, I need to know which setup produced
-              each result and be able to repeat the experiment.
+              Adding agents changes both the cost of a run and how the team
+              solves a task. I made team size, harness and skills configurable
+              so I could repeat the same task and isolate what changed.
             </p>
           ),
         },
         {
           id: "workflow",
-          title: "How I compare runs",
+          title: "Grading and replay",
           content: (
             <p>
-              I made the setup configurable and the runs reproducible. Independent
-              checks determine whether the answer is correct. I can replay the
-              trace to see how the agent arrived at it, then compare costs per
-              verified result.
+              I separated grading from the agents that write the code. An
+              independent check evaluates each solution, and a replayable trace
+              lets me inspect how the team reached it. I compare total run costs
+              against the number of verified solutions.
             </p>
           ),
         },
@@ -37,10 +37,10 @@ export default function FoundryPage() {
           title: "What I verified",
           content: (
             <p>
-              I verified the benchmarking infrastructure. The results are
-              experimental and apply to the setups I tested. I’d need to repeat
-              the comparison under different conditions before drawing a broader
-              conclusion.
+              I verified the evaluation workflow and ran comparisons across team
+              sizes and harnesses. The findings apply to the tasks and
+              configurations I tested. A different workload needs its own
+              benchmark.
             </p>
           ),
         },

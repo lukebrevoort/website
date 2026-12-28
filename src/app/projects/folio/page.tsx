@@ -6,37 +6,38 @@ export default function FolioPage() {
   return (
     <CaseStudy
       slug="folio"
-      introduction="I’m building Folio around the basics of writing on an iPad. I want to trust the ink on the page and find my way back to a note easily."
+      introduction="I built a native iPad notebook with PencilKit. Folio brings handwriting, editing and page navigation into one writing screen."
       caption="From a single stroke to the whole library."
       sections={[
         {
           id: "overview",
-          title: "What makes a notebook useful?",
+          title: "Writing and navigation",
           content: (
             <p>
-              Writing is only part of taking notes. I also want to move between
-              pages, find the right notebook in my library and revise what I drew.
+              Taking notes often means jumping back a page to check a sketch,
+              then returning to the current thought. I put page selection and
+              creation alongside the writing tools so both stay within reach.
             </p>
           ),
         },
         {
           id: "workflow",
-          title: "What I’m building",
+          title: "Ink and editing",
           content: (
             <p>
-              I started with ink and navigation between pages and notebooks. I’m
-              also working on how to select ink with a lasso, erase marks and work
-              with PDFs.
+              I integrated pen settings, undo and redo with save feedback. I’m
+              extending the workflow to include notebook library navigation,
+              lasso selection, erasing and PDF annotation.
             </p>
           ),
         },
         {
           id: "validation",
-          title: "What I’ve tested",
+          title: "On-device testing",
           content: (
             <p>
-              I tested the core app on an iPad. Later features still need
-              acceptance testing in the native app before I can call them ready.
+              I tested the core writing app on an iPad. The newer library,
+              editing and PDF workflows still need on-device acceptance testing.
             </p>
           ),
         },
