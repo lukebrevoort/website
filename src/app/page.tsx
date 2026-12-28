@@ -5,27 +5,13 @@ import Link from "next/link";
 import NotebookHeader from "@/components/notebook-header";
 import ProjectSketch from "@/components/project-sketch";
 import ReturnToWork from "./return-to-work";
+import { selectedWork } from "@/data/selected-work";
 import styles from "./side-b.module.css";
 
 export const metadata = {
   title: "Luke Brevoort · Software Engineer",
   description: "Selected software projects, writing, and workshop notes by Luke Brevoort.",
 };
-
-const notes = [
-  {
-    slug: "dispatch",
-    name: "Dispatch",
-    headline: "Draw, share, build.",
-    summary: "I built a canvas where people and coding agents can sketch together.",
-  },
-  {
-    slug: "sga-finance",
-    name: "SGA Finance",
-    headline: "Make budgets legible.",
-    summary: "One export turns into weekly spreadsheets and slides for the Senate.",
-  },
-] as const;
 
 export default function Home() {
   return (
@@ -41,8 +27,8 @@ export default function Home() {
               <span>Making sense of things.</span>
             </h1>
             <p className={styles.lead}>
-              I’m a software engineer. I’ve built a whiteboard for coding agents
-              and budget tools for student government.
+              I’m a software engineer. I build tools for testing coding agents,
+              replaying robot telemetry, and taking notes.
             </p>
             <div className={styles.actions}>
               <a href="#work">Selected work <ArrowDown aria-hidden="true" size="1em" /></a>
@@ -64,12 +50,12 @@ export default function Home() {
         </section>
         <section className={styles.work} id="work" tabIndex={-1} aria-labelledby="desk">
           <div className={styles.row}>
-            <h2 className={styles.label} id="desk">On the desk</h2>
+            <h2 className={styles.label} id="desk">Selected work</h2>
             <Link prefetch={false} href="/projects">All projects <ArrowUpRight aria-hidden="true" size="1em" /></Link>
           </div>
           <div className={styles.notes}>
-            {notes.map(({ slug, name, headline, summary }, index) => (
-              <Link prefetch={false} key={slug} className={styles.note} aria-label={`Open ${name} case study`} href={`/projects/${slug}`}>
+            {selectedWork.map(({ slug, name, headline, summary }, index) => (
+              <Link prefetch={false} key={slug} className={styles.note} data-project={slug} aria-label={`Open case study · ${name}`} href={`/projects/${slug}`}>
                 <h3><span aria-hidden="true">0{index + 1} / </span>{name}</h3>
                 <div className={styles.sketch}><ProjectSketch slug={slug} /></div>
                 <strong>{headline}</strong>

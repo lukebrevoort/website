@@ -143,11 +143,11 @@
   border-radius: 8px;
 }
 
-.note:last-child {
+.note[data-project="sga-finance"] {
   background: #f6df9b;
 }
 
-.note:last-child .sketch {
+.note[data-project="sga-finance"] .sketch {
   background: #faeabd;
 }
 
@@ -257,3 +257,8 @@
   .actions a:first-child { padding-inline: 0.625rem; }
   .actions svg { display: none; }
 }
+
+.note[data-project="blackbox"] { background: #d8e5db; }
+.note[data-project="blackbox"] .sketch { background-color: #edf4eb; }
+.note[data-project="folio"] { background: #f1d9ca; }
+.note[data-project="folio"] .sketch { background-color: #fff2e8; }

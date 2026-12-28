@@ -6,10 +6,11 @@ import NotebookHeader from "@/components/notebook-header";
 import ProjectSketch from "@/components/project-sketch";
 import { getProjectBySlug } from "@/data/projects";
 import ProjectLinks from "./project-links";
+import { selectedWork, type SelectedSlug } from "@/data/selected-work";
 import styles from "./work.module.css";
 
 type CaseStudyProps = {
-  slug: "dispatch" | "sga-finance";
+  slug: SelectedSlug | "dispatch";
   introduction: string;
   caption: string;
   sections: { id: string; title: string; content: ReactNode }[];
@@ -18,21 +19,23 @@ type CaseStudyProps = {
 export default function CaseStudy({ slug, introduction, caption, sections }: CaseStudyProps) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
-  const dispatch = slug === "dispatch";
+  const archived = project.status === "archived";
+  const index = selectedWork.findIndex(item => item.slug === slug);
+  const next = selectedWork[(index + 1) % selectedWork.length];
   const entries = [...sections, {
     id: "stack",
-    title: "Tools",
+    title: "Tools & topics",
     content: <p>{project.technologies.join(" · ")}</p>,
   }];
 
   return (
     <div className="notebook">
       <NotebookHeader />
-      <main className={`notebook-inner ${styles.page}`} id="content">
-        <Link className={styles.back} href="/projects">← All work</Link>
+      <main className={`notebook-inner ${styles.page}`} id="content" tabIndex={-1}>
+        <Link className={styles.back} href={archived ? "/projects#archive" : "/projects"}>← {archived ? "Archive" : "All work"}</Link>
         <div className={styles.intro}>
           <div>
-            <p className={styles.label}>Case study / {project.date}</p>
+            <p className={styles.label}>{archived ? "Archived" : "Selected work"} / Case study{project.date && ` / ${project.date}`}</p>
             <h1>{project.title}</h1>
             <p className={styles.summary}>{introduction}</p>
             <ProjectLinks project={project} />
@@ -53,8 +56,8 @@ export default function CaseStudy({ slug, introduction, caption, sections }: Cas
             <div>{content}</div>
           </section>
         ))}
-        <Link className={styles.back} href={dispatch ? "/projects/sga-finance" : "/projects/dispatch"}>
-          Next case study · {dispatch ? "SGA Finance" : "Dispatch"} <ArrowUpRight className="inline-block" size="1em" aria-hidden="true" />
+        <Link className={styles.back} href={`/projects/${next.slug}`}>
+          Next case study · {next.name} <ArrowUpRight className="inline-block" size="1em" aria-hidden="true" />
         </Link>
       </main>
     </div>

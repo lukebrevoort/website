@@ -29,11 +29,11 @@ export const dispatchPack: KnowledgePack = {
     { decision: "Local-first", rationale: "Keeps the control plane under the operator's machine rather than a hosted SaaS. Made by Brad." },
     { decision: "Per-agent whiteboard with agent drawing", rationale: "Agents need a visual communication channel alongside text — tldraw canvases per agent with MCP drawing tools and SSE sync give users and agents a shared spatial surface. I led this effort." },
   ],
-  status: "In progress (2026 – Present). Dispatch is a collaborative project led by Brad at selfcontained. I contributed the whiteboard surface, MCP drawing tools, and product/interaction design — not the entire codebase.",
+  status: "Archived portfolio entry (2026). Dispatch is a collaborative project led by Brad at selfcontained. I contributed the whiteboard surface, MCP drawing tools, and product/interaction design — not the entire codebase.",
   limitations: [
     "Dispatch is a collaborative project led by Brad (selfcontained). I contributed the whiteboard surface, MCP drawing tools (whiteboard_update), per-agent canvas storage, live SSE sync, and product/interaction design.",
     "No public demo URL is linked.",
-    "Active development — feature coverage evolves.",
+    "This entry describes my contribution at the time.",
   ],
   technologies: ["TypeScript", "Bun", "PostgreSQL", "tmux", "MCP", "Product Design"],
   links: [{ label: "Source (collaborative repo)", url: "https://github.com/selfcontained/dispatch" }],

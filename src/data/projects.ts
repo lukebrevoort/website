@@ -7,8 +7,8 @@ export interface Project {
   demoUrl?: string;
   githubUrl?: string;
   slug: string;
-  status: "completed" | "in-progress" | "planned";
-  date: string;
+  status: "completed" | "in-progress" | "planned" | "archived";
+  date?: string;
   category: string;
   featured: boolean;
   // Project sidebar customization
@@ -19,6 +19,48 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "14",
+    title: "Foundry",
+    description:
+      "A platform for comparing coding agents, harnesses and skill setups by correctness and cost per verified result.",
+    technologies: ["Coding agents", "Benchmarking"],
+    slug: "foundry",
+    status: "in-progress",
+    category: "AI/ML",
+    featured: true,
+    logo: "/file.svg",
+    primaryColor: "#223e79",
+    secondaryColor: "#a5361c",
+  },
+  {
+    id: "13",
+    title: "Blackbox",
+    description:
+      "A Rust telemetry recorder for replaying simulated robot incidents offline and inspecting them visually.",
+    technologies: ["Rust"],
+    slug: "blackbox",
+    status: "in-progress",
+    category: "Robotics",
+    featured: true,
+    logo: "/file.svg",
+    primaryColor: "#223e79",
+    secondaryColor: "#a5361c",
+  },
+  {
+    id: "12",
+    title: "Folio",
+    description:
+      "An iPad notebook focused on dependable ink, page and library navigation, editing and PDF workflows.",
+    technologies: ["iPad", "PDF"],
+    slug: "folio",
+    status: "in-progress",
+    category: "Productivity",
+    featured: true,
+    logo: "/file.svg",
+    primaryColor: "#223e79",
+    secondaryColor: "#a5361c",
+  },
   {
     id: "1",
     title: "Personal Website",
@@ -79,7 +121,7 @@ export const projects: Project[] = [
     status: "in-progress",
     date: "June 2026 – Present",
     category: "AI/ML",
-    featured: true,
+    featured: false,
     logo: "/icons/malcom.svg",
     emoji: "🤖",
     primaryColor: "#1d4ed8",
@@ -105,7 +147,7 @@ export const projects: Project[] = [
     status: "in-progress",
     date: "July 2026 – Present",
     category: "Web Development",
-    featured: true,
+    featured: false,
     logo: "/icons/orca-mail.svg",
     githubUrl: "https://github.com/lukebrevoort/orca",
     primaryColor: "#0f766e",
@@ -125,10 +167,10 @@ export const projects: Project[] = [
       "Product Design",
     ],
     slug: "dispatch",
-    status: "in-progress",
-    date: "2026 – Present",
+    status: "archived",
+    date: "2026",
     category: "Collaboration",
-    featured: true,
+    featured: false,
     logo: "/icons/dispatch-logo-cropped.png",
     githubUrl: "https://github.com/selfcontained/dispatch",
     primaryColor: "#7c3aed",
@@ -271,7 +313,7 @@ export const projects: Project[] = [
     status: "completed",
     date: "2025",
     category: "FinTech",
-    featured: false,
+    featured: true,
     logo: "/images/sgalogo.jpeg",
     image: "/images/sgalogo.jpeg",
     githubUrl: "https://github.com/lukebrevoort/sga-finance-platform",
@@ -294,7 +336,7 @@ export const getProjectsByCategory = (category: string): Project[] => {
 };
 
 export const getProjectsByStatus = (
-  status: "completed" | "in-progress" | "planned",
+  status: Project["status"],
 ): Project[] => {
   return projects.filter((project) => project.status === status);
 };

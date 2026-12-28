@@ -41,7 +41,10 @@ function shuffleArray<T>(array: readonly T[]): T[] {
 }
 
 function getRandomRow(): readonly typeof CANVAS_STARTER_PROMPTS[number][] {
-  const nonSurprise = CANVAS_STARTER_PROMPTS.filter((p) => p.id !== "surprise");
+  // Retain the archived Dispatch material for direct questions only.
+  const nonSurprise = CANVAS_STARTER_PROMPTS.filter(
+    (p) => p.id !== "surprise" && p.id !== "dispatch",
+  );
   const shuffled = shuffleArray(nonSurprise);
   const picks = shuffled.slice(0, PROMPTS_PER_ROW - 1);
   const surpriseMe = CANVAS_STARTER_PROMPTS.find((p) => p.id === "surprise")!;
