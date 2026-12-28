@@ -6,24 +6,23 @@ export default function DispatchPage() {
   return (
     <CaseStudy
       slug="dispatch"
-      introduction="I built the collaborative whiteboard in Dispatch. A person and a coding agent can sketch a plan on the same canvas and see each other’s edits as they happen."
+      introduction="I added a shared whiteboard to Dispatch so people and coding agents can sketch a plan together in real time."
       caption="One board for each agent."
       sections={[
         {
           id: "overview",
-          title: "Sharing a sketch",
+          title: "How the board works",
           content: (
             <>
               <p>
-                A terminal can show what an agent is doing. What if you want to
-                draw how the pieces fit together? I gave each agent its own
-                tldraw canvas alongside the terminal.
+                The terminal shows what an agent is doing. To show how the pieces fit
+                together, I gave each agent a tldraw canvas alongside its terminal.
               </p>
-              <p>
-                People draw directly on the board. Agents use an MCP drawing
-                tool called <code>whiteboard_update</code>. Server-sent events
-                keep the board in sync as both sides make changes.
-              </p>
+              <ol className="list-decimal space-y-3 pl-5">
+                <li><strong>Draw.</strong> People sketch directly on the board.</li>
+                <li><strong>Respond.</strong> Agents edit the sketch with an MCP tool called <code>whiteboard_update</code>.</li>
+                <li><strong>Sync.</strong> Server-sent events carry changes as either side draws.</li>
+              </ol>
             </>
           ),
         },
@@ -33,18 +32,20 @@ export default function DispatchPage() {
           content: (
             <>
               <p>
-                Brad at selfcontained built the core agent infrastructure.
-                Dispatch runs multiple coding sessions in one local workspace.
-                Each browser terminal uses xterm.js and connects to a tmux
-                session that survives a browser disconnect. Separate Git
-                worktrees keep changes apart.
+                Brad at selfcontained built the core infrastructure for running
+                multiple coding sessions in one local workspace. My whiteboard
+                added drawing to Dispatch’s existing MCP tools.
               </p>
               <p>
-                Sessions can run Claude, Codex, Cursor, OpenCode or a plain
-                terminal. Dispatch supports scheduled jobs, reusable review
-                personas, live status updates, browser streaming, media sharing,
-                pins, notifications and activity analytics. The whiteboard
-                adds drawing to the project’s existing MCP tools.
+                <strong>Keeping work alive.</strong> Each xterm.js browser terminal
+                connects to a tmux session that survives a disconnect. Separate
+                Git worktrees keep changes apart.
+              </p>
+              <p>
+                <strong>Managing sessions.</strong> Dispatch runs Claude, Codex,
+                Cursor, OpenCode or a plain terminal. It supports scheduled jobs,
+                reusable review personas, live status updates, browser streaming,
+                media sharing, pins, notifications and activity analytics.
               </p>
             </>
           ),

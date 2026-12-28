@@ -16,18 +16,16 @@ export default function NotebookHeader() {
         <Link prefetch={false} href="/resume">Résumé</Link>
         <a href="https://github.com/lukebrevoort">GitHub</a>
         <a href="mailto:luke@brevoort.com">Contact</a>
-        <details className={styles.more}>
-          <summary aria-label="More pages">
-            <svg width="19" height="16" viewBox="0 0 19 16" aria-hidden="true">
-              <path d="M1 3L18 2M1 8H17M2 13L18 14" stroke="currentColor" strokeWidth="2" />
-            </svg>
-          </summary>
-          <div>
-            <Link prefetch={false} href="/about">About</Link>
-            <Link prefetch={false} href="/blog/posts">Writing</Link>
-            <Link prefetch={false} href="/explore">Explore</Link>
-          </div>
-        </details>
+        <button type="button" className={styles.more} popoverTarget="pages" aria-label="More pages">
+          <svg width="19" height="16" viewBox="0 0 19 16" aria-hidden="true">
+            <path d="M1 3L18 2M1 8H17M2 13L18 14" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        </button>
+        <div popover="auto" id="pages" className={styles.menu}>
+          <Link prefetch={false} href="/about">About</Link>
+          <Link prefetch={false} href="/blog/posts">Writing</Link>
+          <Link prefetch={false} href="/explore">Explore</Link>
+        </div>
       </nav>
     </header>
   );

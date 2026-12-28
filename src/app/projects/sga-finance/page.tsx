@@ -8,19 +8,19 @@ export default function SGAFinancePage() {
   return (
     <CaseStudy
       slug="sga-finance"
-      introduction="Stevens SGA Finance needs weekly spreadsheets for review and slides for the Senate. I built a web app that generates both from the same CampusGroups export."
+      introduction="I built a web app for Stevens SGA Finance that turns one CampusGroups export into a weekly review spreadsheet and a Senate presentation."
       caption="One request, two ways to review it."
       sections={[
         {
           id: "overview",
-          title: "Two audiences",
+          title: "Why two formats?",
           content: (
             <>
               <p>
-                A finance reviewer needs to check individual line items against
-                the total. A senator needs to understand what the request is
-                for. Copying the same numbers into two documents by hand
-                makes it easy for them to drift apart.
+                <strong>Finance reviewers</strong> check individual line items against
+                the total. <strong>Senators</strong> need to understand what the
+                request is for. Copying figures by hand makes it easy for the two
+                documents to disagree.
               </p>
               <figure>
                 <Image src={interfaceImage} alt="SGA Finance web interface for managing budget requests"
@@ -35,10 +35,10 @@ export default function SGAFinancePage() {
           title: "From export to review",
           content: (
             <ol className="list-decimal space-y-3 pl-5">
-              <li>Start with the CampusGroups request data. The app checks required fields before review.</li>
-              <li>Map line items and totals to a Google Sheets layout for weekly reconciliation.</li>
-              <li>Use the same fields and the request narrative to fill a Google Slides template for the Senate.</li>
-              <li>Share the generated documents for review and approval.</li>
+              <li><strong>Validate.</strong> The app checks required fields in the CampusGroups request.</li>
+              <li><strong>Organize.</strong> The app maps line items and totals to Google Sheets for weekly reconciliation.</li>
+              <li><strong>Present.</strong> The same fields and the request narrative fill a Google Slides template for the Senate.</li>
+              <li><strong>Share.</strong> The team sends both documents for review and approval.</li>
             </ol>
           ),
         },

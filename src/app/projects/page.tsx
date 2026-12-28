@@ -30,13 +30,15 @@ export default function ProjectsPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
-  const search = query.trim().toLowerCase();
-  const visible = archive.filter(project =>
-    (!category || project.category === category) &&
-    (!status || project.status === status) &&
-    [project.title, project.description, notes[project.slug], ...project.technologies]
-      .join(" ").toLowerCase().includes(search)
-  );
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const visible = archive.filter(project => {
+    if (category && project.category !== category) return false;
+    if (status && project.status !== status) return false;
+    const text = [
+      project.title, project.category, project.description, notes[project.slug], ...project.technologies,
+    ].join(" ").toLowerCase();
+    return terms.every(term => text.includes(term));
+  });
 
   return (
     <div className="notebook">
@@ -64,7 +66,7 @@ export default function ProjectsPage() {
           </label>
         </div>
         <div className={styles.count}>
-          <span role="status">{visible.length} of {archive.length} projects</span>
+          <span role="status" aria-atomic="true">{visible.length} of {archive.length} projects</span>
           {(query || category || status) && (
             <button onClick={() => {
               setQuery("");
@@ -75,12 +77,12 @@ export default function ProjectsPage() {
           )}
         </div>
         {!visible.length && <p>No matches. Try a different tool or category.</p>}
-        <ol>
+        <ol role="list" aria-label="Projects">
           {visible.map(project => (
             <li key={project.slug} className={styles.row}>
-              <span className={styles.number} aria-hidden="true">{project.number} /</span>
               <div>
                 <h2>
+                  <span className={styles.number} aria-hidden="true">{project.number} / </span>
                   <Link href={`/projects/${project.slug}`} prefetch={false}>
                     {project.title} <ArrowUpRight className="inline-block" size="1em" aria-hidden="true" />
                   </Link>
@@ -89,8 +91,7 @@ export default function ProjectsPage() {
                 <p className={styles.tools}>{project.technologies.join(" · ")}</p>
               </div>
               <div className={styles.details}>
-                <p>{project.category} · {project.status.replace("-", " ")}</p>
-                <p>{project.date}</p>
+                <p>{project.category} · {project.status.replace("-", " ")} <span>{project.date}</span></p>
                 <ProjectLinks project={project} />
               </div>
             </li>

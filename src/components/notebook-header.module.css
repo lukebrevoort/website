@@ -21,7 +21,7 @@
   font-size: .95rem;
   font-weight: 650;
 }
-.bar a, .bar summary {
+.bar a, .bar .more {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -33,7 +33,7 @@
   font: 400 2.4rem/1.25 var(--hand);
   white-space: nowrap;
 }
-.more { display: none; }
+.bar .more, .bar .menu { display: none; }
 
 @media (max-width: 820px) {
   .header { color: inherit; background: #fff8e7; }
@@ -41,22 +41,40 @@
     min-height: 56px;
     border-bottom: 1px solid;
     gap: 0;
+    flex-wrap: wrap;
     font-size: clamp(.75rem, 3.6vw, .94rem);
   }
   .bar .signature { margin: 0; font-size: 1.7rem; line-height: 44px; }
+  .bar > a { justify-content: center; min-width: 38px; }
   .signature span, .bar .extra { display: none; }
-  .more { display: block; position: relative; }
-  .more summary { cursor: pointer; padding-inline: 5px; }
-  .more summary::-webkit-details-marker { display: none; }
-  .more div {
+  .bar .more {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    margin-right: -10px;
+  }
+  .bar .menu:popover-open {
+    display: grid;
     position: absolute;
-    right: 0;
-    top: 100%;
-    z-index: 4;
-    padding: .25rem 1.5rem;
+    inset: 54px clamp(16px, 4vw, 56px) auto auto;
+    margin: 0;
+    min-width: 10rem;
+    padding: .5rem;
     background: #fff8e7;
     font-size: 1rem;
+    color: #223e79;
     border: 1px solid;
     box-shadow: 3px 3px #223e79;
+  }
+  .menu a { padding-inline: .75rem; }
+  .menu a:hover, .menu a:focus-visible { background: #f6df9b; }
+}
+
+/* Keep every destination visible when native popovers are unavailable. */
+@supports not selector(:popover-open) {
+  @media (max-width: 820px) {
+    .bar .more { display: none; }
+    .bar .extra { display: flex; }
+    .bar { column-gap: .75rem; }
   }
 }

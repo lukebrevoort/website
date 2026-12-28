@@ -8,7 +8,7 @@
 
 .label {
   color: #a63820;
-  font: 500 0.875rem/1.4 var(--font-geist-mono), monospace;
+  font: 500 0.875rem/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -35,7 +35,8 @@
 }
 
 .lead {
-  max-width: 48ch;
+  max-width: 46ch;
+  text-wrap: pretty;
   font-size: clamp(1.125rem, 1.85vw, 1.5rem);
   line-height: 1.4;
 }
@@ -108,7 +109,7 @@
 .work {
   border-block: 2px solid currentColor;
   padding-bottom: 1.75rem;
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 1rem;
 }
 
 .row {
@@ -164,6 +165,7 @@
   align-items: center;
   gap: 0.25em;
   margin-top: auto;
+  min-height: 2rem;
   font-weight: 650;
 }
 

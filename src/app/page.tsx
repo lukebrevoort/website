@@ -7,18 +7,23 @@ import ProjectSketch from "@/components/project-sketch";
 import ReturnToWork from "./return-to-work";
 import styles from "./side-b.module.css";
 
+export const metadata = {
+  title: "Luke Brevoort · Software Engineer",
+  description: "Selected software projects, writing, and workshop notes by Luke Brevoort.",
+};
+
 const notes = [
   {
     slug: "dispatch",
     name: "Dispatch",
     headline: "Draw, share, build.",
-    summary: "I added a shared whiteboard to a workspace for coding agents.",
+    summary: "I built a canvas where people and coding agents can sketch together.",
   },
   {
     slug: "sga-finance",
     name: "SGA Finance",
     headline: "Make budgets legible.",
-    summary: "I turned student budget requests into weekly spreadsheets and Senate slides.",
+    summary: "One export turns into weekly spreadsheets and slides for the Senate.",
   },
 ] as const;
 
@@ -27,7 +32,7 @@ export default function Home() {
     <div className="notebook">
       <ReturnToWork />
       <NotebookHeader />
-      <main id="content" className="notebook-inner">
+      <main id="content" tabIndex={-1} className="notebook-inner">
         <section className={styles.hero} aria-labelledby="intro">
           <div>
             <p className={styles.label}>Luke Brevoort / Workshop notes</p>
@@ -36,8 +41,8 @@ export default function Home() {
               <span>Making sense of things.</span>
             </h1>
             <p className={styles.lead}>
-              I’m a software engineer who loves building, learning, and figuring
-              out how things fit together.
+              I’m a software engineer. I’ve built a whiteboard for coding agents
+              and budget tools for student government.
             </p>
             <div className={styles.actions}>
               <a href="#work">Selected work <ArrowDown aria-hidden="true" size="1em" /></a>
@@ -54,17 +59,17 @@ export default function Home() {
               sizes="(max-width: 760px) 92vw, (max-width: 1260px) 30vw, 380px"
               preload
             />
-            <figcaption>a little outside of the work.</figcaption>
+            <figcaption>above the clouds in Hawaii.</figcaption>
           </figure>
         </section>
-        <section className={styles.work} id="work" aria-labelledby="desk">
+        <section className={styles.work} id="work" tabIndex={-1} aria-labelledby="desk">
           <div className={styles.row}>
             <h2 className={styles.label} id="desk">On the desk</h2>
             <Link prefetch={false} href="/projects">All projects <ArrowUpRight aria-hidden="true" size="1em" /></Link>
           </div>
           <div className={styles.notes}>
             {notes.map(({ slug, name, headline, summary }, index) => (
-              <Link prefetch={false} key={slug} className={styles.note} href={`/projects/${slug}`}>
+              <Link prefetch={false} key={slug} className={styles.note} aria-label={`Open ${name} case study`} href={`/projects/${slug}`}>
                 <h3><span aria-hidden="true">0{index + 1} / </span>{name}</h3>
                 <div className={styles.sketch}><ProjectSketch slug={slug} /></div>
                 <strong>{headline}</strong>

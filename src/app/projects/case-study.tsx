@@ -43,11 +43,13 @@ export default function CaseStudy({ slug, introduction, caption, sections }: Cas
           </figure>
         </div>
         <nav className={styles.contents} aria-label="Case study sections">
-          {entries.map(({ id }) => <a key={id} href={`#${id}`}>{id}</a>)}
+          {entries.map(({ id, title }) => (
+            <a key={id} href={`#${id}`}>{title}</a>
+          ))}
         </nav>
         {entries.map(({ id, title, content }) => (
-          <section className={styles.section} key={id} id={id}>
-            <h2>{title}</h2>
+          <section className={styles.section} key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`}>
+            <h2 id={`${id}-title`}>{title}</h2>
             <div>{content}</div>
           </section>
         ))}
