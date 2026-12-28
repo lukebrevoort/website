@@ -24,12 +24,6 @@ const projectHighlights: Record<string, string[]> = {
     "Separates human from machine mail with Human Signal: a deterministic local classifier with evidence, user overrides, and correction surfaces, presented in a tidal inbox with collections and contact signatures.",
     "Ships as a Bun monorepo — React 19/Vite web app, Hono API, shared Zod schemas — with a vendored feedback kit that files issues to Linear, deployed on Vercel with a Hono bridge.",
   ],
-  dispatch: [
-    "Runs and manages multiple long-lived coding agents—Claude, Codex, Cursor, OpenCode, or a plain terminal—without losing them when a browser disconnects.",
-    "Pairs interactive xterm.js browser terminals with tmux-backed persistence, Git worktree isolation, lifecycle controls, scheduled jobs, and reusable review personas.",
-    "Surfaces the context that makes parallel work usable: live status events, media sharing, browser streaming, project-scoped MCP tools, pins, notifications, and activity analytics.",
-    "What I contributed: the collaborative whiteboard system — per-agent tldraw canvases with MCP drawing tools (whiteboard_update) and live SSE sync that let users and agents draw together. Brad at selfcontained built the core agent infrastructure.",
-  ],
 };
 
 const projectMedia: Record<string, { src: string; alt: string; caption: string }> = {
