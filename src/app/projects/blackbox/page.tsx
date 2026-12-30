@@ -6,7 +6,7 @@ export default function BlackboxPage() {
   return (
     <CaseStudy
       slug="blackbox"
-      introduction="I built Blackbox in Rust to record robot telemetry and replay incidents offline. I validated the recorder and visual analysis workflow in simulation."
+      introduction="I built Blackbox in Rust to record robot telemetry and replay simulated incidents offline. I added rule-based analysis so each finding points back to the recorded signals."
       caption="Rewind an incident, one recording at a time."
       sections={[
         {
@@ -25,10 +25,10 @@ export default function BlackboxPage() {
           title: "Capture and replay",
           content: (
             <p>
-              I separated telemetry capture from visual analysis. The recorder
-              preserves the sequence of readings, and the replay tool lets me
-              revisit the same interval offline to see which signals changed
-              first.
+              I built an offline replay tool that links each observation to the
+              recorded samples behind it. A signal can change before a rule
+              confirms an incident. I show those moments separately and leave
+              the order open when readings are missing.
             </p>
           ),
         },
@@ -37,9 +37,10 @@ export default function BlackboxPage() {
           title: "Simulation testing",
           content: (
             <p>
-              I used simulated robot incidents to test the path from recording
-              to replay. Reliability and timing on physical robots still require
-              hardware testing.
+              I tested the analysis on Linux using saved simulated incidents and
+              synthetic signals. A suggested cause is a hypothesis to
+              investigate. Timing and reliability on physical robots still need
+              hardware tests.
             </p>
           ),
         },

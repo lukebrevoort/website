@@ -22,7 +22,6 @@ const catalog = [...projects]
 
 const notes: Record<string, string> = {
   dispatch: "I built the whiteboards where people and coding agents sketch together in real time.",
-  "sga-finance": "One CampusGroups export becomes a weekly spreadsheet and a presentation for the Senate.",
   malcom: "A command line for starting, tracking and recovering coding sessions on a remote Mac.",
   "orca-mail": "An email client that separates conversations with people from automated messages in Gmail and Outlook.",
 };

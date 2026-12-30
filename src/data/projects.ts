@@ -23,7 +23,7 @@ export const projects: Project[] = [
     id: "14",
     title: "Foundry",
     description:
-      "I built a benchmarking platform for teams of 1–5 coding agents with configurable harnesses, independent grading and replayable traces.",
+      "I built a platform to benchmark teams of 1–5 coding agents with configurable harnesses, independent grading and replayable traces. I compare token counts and reported cost across matched runs.",
     technologies: ["Coding agents", "Benchmarking"],
     slug: "foundry",
     status: "in-progress",
@@ -37,7 +37,7 @@ export const projects: Project[] = [
     id: "13",
     title: "Blackbox",
     description:
-      "I built a Rust recorder and offline replay tool to analyze robot telemetry visually, then validated the workflow in simulation.",
+      "I built a Rust recorder to replay robot telemetry offline and inspect signal changes visually. I tested incident analysis in simulation.",
     technologies: ["Rust"],
     slug: "blackbox",
     status: "in-progress",
@@ -300,7 +300,7 @@ export const projects: Project[] = [
     id: "8",
     title: "SGA Finance Platform",
     description:
-      "I automated weekly budget reports and Senate presentations for Stevens SGA, supporting oversight of $2.3M in funding.",
+      "I automated weekly budget reports for Stevens SGA. One CampusGroups export generates spreadsheets and Senate presentations for oversight of $2.3M in funding.",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -317,7 +317,7 @@ export const projects: Project[] = [
     logo: "/images/sgalogo.jpeg",
     image: "/images/sgalogo.jpeg",
     githubUrl: "https://github.com/lukebrevoort/sga-finance-platform",
-    demoUrl: "https://sga-finance-platorm.vercel.app",
+    demoUrl: "https://sga-finance.vercel.app/",
     primaryColor: "#16a34a",
     secondaryColor: "#0f172a",
   },

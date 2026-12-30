@@ -509,9 +509,9 @@ const STORIES: Record<CanvasStarterId, StoryPatch> = {
 
   "sga-finance": {
     summary:
-      "SGA Finance Platform: CampusGroups exports become review-ready Sheets and Senate-ready Slides — now handling over $2.5M.",
+      "SGA Finance uses CampusGroups exports to generate Sheets and Slides for oversight of $2.3M in funding.",
     operations: [
-      textNode("new:title", box(50, 35, 900, 55), "SGA Finance — $2.5M automated, one export at a time", {
+      textNode("new:title", box(50, 35, 900, 55), "SGA Finance — reports for $2.3M in funding", {
         theme: "accent",
         weight: "bold",
       }),
@@ -535,7 +535,7 @@ const STORIES: Record<CanvasStarterId, StoryPatch> = {
         theme: "muted",
         fill: "solid",
       }),
-      note("new:scale", box(550, 330, 400, 130), "Production use\n$2.5M+ handled\nno more manual formatting", {
+      note("new:scale", box(550, 330, 400, 130), "Budget oversight\nSGA oversees $2.3M\nReports from one export", {
         theme: "warning",
         fill: "hachure",
       }),

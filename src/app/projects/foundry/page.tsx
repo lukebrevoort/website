@@ -25,10 +25,11 @@ export default function FoundryPage() {
           title: "Grading and replay",
           content: (
             <p>
-              I separated grading from the agents that write the code. An
-              independent check evaluates each solution, and a replayable trace
-              lets me inspect how the team reached it. I compare total run costs
-              against the number of verified solutions.
+              I separated grading from code generation. I paired independent
+              verdicts with replayable traces so I can inspect how each solution
+              was generated. I built a side-by-side view of matched runs that
+              shows verdicts, generation speed, token counts and reported cost.
+              Missing cost stays distinct from zero.
             </p>
           ),
         },
@@ -37,10 +38,10 @@ export default function FoundryPage() {
           title: "What I verified",
           content: (
             <p>
-              I verified the evaluation workflow and ran comparisons across team
-              sizes and harnesses. The findings apply to the tasks and
-              configurations I tested. A different workload needs its own
-              benchmark.
+              I tested the comparison view on Linux with saved outputs, scripted
+              browser checks and offline grading. These checks cover how Foundry
+              compares runs. They don’t establish which team will perform best
+              on a new task.
             </p>
           ),
         },
