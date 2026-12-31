@@ -47,7 +47,7 @@ export default function CaseStudy({ slug, introduction, caption, sections }: Cas
         </div>
         <nav className={styles.contents} aria-label="Case study sections">
           {entries.map(({ id, title }) => (
-            <a key={id} href={`#${id}`}>{title}</a>
+            <Link key={id} prefetch={false} href={`#${id}`}>{title}</Link>
           ))}
         </nav>
         {entries.map(({ id, title, content }) => (
@@ -56,9 +56,13 @@ export default function CaseStudy({ slug, introduction, caption, sections }: Cas
             <div>{content}</div>
           </section>
         ))}
-        <Link className={styles.back} href={`/projects/${next.slug}`}>
-          Next case study · {next.name} <ArrowUpRight className="inline-block" size="1em" aria-hidden="true" />
-        </Link>
+        <nav className={styles.links} aria-label="After the case study">
+          <Link prefetch={false} href="/resume">Résumé</Link>
+          <a href="mailto:luke@brevoort.com">Contact Luke</a>
+          <Link href={`/projects/${next.slug}`}>
+            Next case study · {next.name} <ArrowUpRight size="1em" aria-hidden="true" />
+          </Link>
+        </nav>
       </main>
     </div>
   );
