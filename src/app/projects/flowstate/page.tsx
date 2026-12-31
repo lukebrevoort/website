@@ -72,7 +72,7 @@ export default function FlowStatePage() {
             </p>
           </div>
           <ProjectMedia
-            src="/images/NEWflowstate.png"
+            src="/images/NEWflowstate.webp"
             alt="FlowState overview"
             caption="FlowState's clean task management interface."
           />
@@ -98,7 +98,7 @@ export default function FlowStatePage() {
             ]}
           />
           <ProjectMedia
-            src="/images/NEWflowstatetasks.png"
+            src="/images/NEWflowstatetasks.webp"
             alt="FlowState task management view"
             caption="Organized task view with priorities and due dates."
           />
@@ -142,7 +142,7 @@ export default function FlowStatePage() {
             ]}
           />
           <ProjectMedia
-            src="/images/NEWflowstatechat.png"
+            src="/images/NEWflowstatechat.webp"
             alt="FlowState chat interface"
             caption="AI-powered chat for scheduling and task management."
           />

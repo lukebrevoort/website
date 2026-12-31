@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={lukesFont.className}>
+    <html lang="en" className={`${lukesFont.className} ${lukesFont.variable}`}>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <div className="min-h-screen bg-background">
           {children}
