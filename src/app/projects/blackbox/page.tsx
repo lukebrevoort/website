@@ -40,13 +40,19 @@ export default function BlackboxPage() {
           id: "validation",
           title: "Simulation testing",
           content: (
-            <p>
-              I tested the investigation on Linux with saved simulated incidents
-              and synthetic signals. I could check the first change and its
-              confirmation without closing and reopening the explanation. A
-              proposed cause remains a hypothesis. Timing and reliability still
-              need physical hardware tests.
-            </p>
+            <>
+              <p>
+                I moved file writes off the capture thread. In two 30-minute
+                MuJoCo walks on Linux, the longest gap between the first two
+                receipts after file rollover fell from 432.397 ms to 22.075 ms.
+                Both runs matched all 90,000 observer samples.
+              </p>
+              <p>
+                I checked the first change and its confirmation in one view
+                with simulated incidents and synthetic signals. Causes remain
+                hypotheses. Timing and reliability need physical hardware tests.
+              </p>
+            </>
           ),
         },
       ]}

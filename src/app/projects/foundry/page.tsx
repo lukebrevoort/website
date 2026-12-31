@@ -40,13 +40,19 @@ export default function FoundryPage() {
           id: "validation",
           title: "What I verified",
           content: (
-            <p>
-              I used saved runs and synthetic browser tests on Linux to check
-              how Foundry handles partial results. When a page misses a check,
-              Foundry identifies the first missed step from the saved trace
-              without rerunning the agent. These checks verify the reporting
-              workflow. They don’t rank agents on new tasks.
-            </p>
+            <>
+              <p>
+                On one Python task, five patches passed all 197 upstream tests
+                but failed checks for the requested behavior, and the other
+                five failed to load.
+              </p>
+              <p>
+                I used saved runs and synthetic browser tests on Linux to
+                verify how Foundry reports partial results. It identifies the
+                first missed step from a saved trace without rerunning the
+                agent. These checks don’t rank agents on new tasks.
+              </p>
+            </>
           ),
         },
       ]}
