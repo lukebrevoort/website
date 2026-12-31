@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import NotebookHeader from "@/components/notebook-header";
 import { projects } from "@/data/projects";
 import ProjectLinks from "./project-links";
@@ -31,6 +31,34 @@ export default function ProjectsPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
+
+  // Keep the search on this history entry only. A fresh visit starts unfiltered.
+  useLayoutEffect(() => {
+    const saved = window.history.state?.workReturn;
+    if (!saved || !catalog.some(project => project.slug === saved.slug)) return;
+    setQuery(saved.query);
+    setCategory(saved.category);
+    setStatus(saved.status);
+    const frame = requestAnimationFrame(() => {
+      if (!document.activeElement?.matches("body, main")) return;
+      document.getElementById(`work-${saved.slug}`)?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  function rememberResult(slug: string) {
+    window.history.replaceState({
+      ...window.history.state,
+      workReturn: { query, category, status, slug },
+    }, "");
+  }
+
+  function forgetResult() {
+    if (window.history.state?.workReturn) {
+      window.history.replaceState({ ...window.history.state, workReturn: null }, "");
+    }
+  }
+
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   const visible = catalog.filter(project => {
     if (category && project.category !== category) return false;
@@ -53,7 +81,7 @@ export default function ProjectsPage() {
       <main id="content" tabIndex={-1} className={`notebook-inner ${styles.page}`}>
         <p className={styles.label}>Luke Brevoort / Work</p>
         <h1>Things I’ve made.</h1>
-        <div className={styles.filters} role="search" aria-label="Filter projects">
+        <div className={styles.filters} role="search" aria-label="Filter projects" onChange={forgetResult}>
           <label>Search
             <input ref={searchInput} type="search" value={query} onChange={event => setQuery(event.target.value)}
               placeholder="Search projects or tools" />
@@ -78,6 +106,7 @@ export default function ProjectsPage() {
           {!query && !category && !status && <a href="#archive">Archive ↓</a>}
           {(query || category || status) && (
             <button onClick={() => {
+              forgetResult();
               setQuery("");
               setCategory("");
               setStatus("");
@@ -95,7 +124,12 @@ export default function ProjectsPage() {
                   <div>
                     <h3>
                       <span className={styles.number} aria-hidden="true">{project.number} / </span>
-                      <Link href={`/projects/${project.slug}`} prefetch={false}>
+                      <Link
+                        id={`work-${project.slug}`}
+                        href={`/projects/${project.slug}`}
+                        prefetch={false}
+                        onNavigate={() => rememberResult(project.slug)}
+                      >
                         {project.title} <ArrowUpRight className="inline-block" size="1em" aria-hidden="true" />
                       </Link>
                     </h3>
