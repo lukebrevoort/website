@@ -1,6 +1,9 @@
 import CaseStudy from "../case-study";
 
-export const metadata = { title: "Dispatch · Luke Brevoort" };
+export const metadata = {
+  title: "Dispatch · Archived case study · Luke Brevoort",
+  description: "My contribution to Dispatch, a shared tldraw whiteboard that lets people and coding agents sketch together alongside a terminal.",
+};
 
 export default function DispatchPage() {
   return (

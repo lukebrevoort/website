@@ -1,6 +1,9 @@
 import CaseStudy from "../case-study";
 
-export const metadata = { title: "Foundry · Luke Brevoort" };
+export const metadata = {
+  title: "Foundry · Coding agent benchmarks · Luke Brevoort",
+  description: "Compare coding agents across tasks with independent grading, replayable traces and cost per verified result. See how Foundry handles incomplete runs.",
+};
 
 export default function FoundryPage() {
   return (
@@ -22,14 +25,14 @@ export default function FoundryPage() {
         },
         {
           id: "workflow",
-          title: "Grading and replay",
+          title: "Comparing runs",
           content: (
             <p>
-              I separated grading from code generation. I paired independent
-              verdicts with replayable traces so I can inspect how each solution
-              was generated. I built a side-by-side view of matched runs that
-              shows verdicts, generation speed, token counts and reported cost.
-              Missing cost stays distinct from zero.
+              I built a comparison view that puts independent verdicts beside
+              generation speed, token counts and reported cost. Across tasks, I
+              count passes against all scheduled attempts, flag missing results
+              and exclude rechecks. If cost data is incomplete, I leave out the
+              ratio.
             </p>
           ),
         },
@@ -38,10 +41,11 @@ export default function FoundryPage() {
           title: "What I verified",
           content: (
             <p>
-              I tested the comparison view on Linux with saved outputs, scripted
-              browser checks and offline grading. These checks cover how Foundry
-              compares runs. They don’t establish which team will perform best
-              on a new task.
+              I used saved runs and synthetic browser tests on Linux to check
+              how Foundry handles partial results. When a page misses a check,
+              Foundry identifies the first missed step from the saved trace
+              without rerunning the agent. These checks verify the reporting
+              workflow. They don’t rank agents on new tasks.
             </p>
           ),
         },

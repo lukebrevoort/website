@@ -1,6 +1,9 @@
 import CaseStudy from "../case-study";
 
-export const metadata = { title: "Folio · Luke Brevoort" };
+export const metadata = {
+  title: "Folio · iPad notebook · Luke Brevoort",
+  description: "A native iPad notebook built with PencilKit. See the writing and navigation workflow, what I tested on device and what still needs verification.",
+};
 
 export default function FolioPage() {
   return (

@@ -1,6 +1,9 @@
 import CaseStudy from "../case-study";
 
-export const metadata = { title: "Blackbox · Luke Brevoort" };
+export const metadata = {
+  title: "Blackbox · Robot telemetry · Luke Brevoort",
+  description: "A Rust recorder for investigating simulated robot incidents. Trace a finding to the recorded sample and replay it offline.",
+};
 
 export default function BlackboxPage() {
   return (
@@ -25,10 +28,11 @@ export default function BlackboxPage() {
           title: "Capture and replay",
           content: (
             <p>
-              I built an offline replay tool that links each observation to the
-              recorded samples behind it. A signal can change before a rule
-              confirms an incident. I show those moments separately and leave
-              the order open when readings are missing.
+              I linked each finding to the recorded sample behind it. A signal
+              can change before a rule confirms an incident, so I show those
+              moments separately. Selecting a citation now shows the source row
+              beside the explanation. To inspect the surrounding signals,
+              open that sample in replay.
             </p>
           ),
         },
@@ -37,10 +41,11 @@ export default function BlackboxPage() {
           title: "Simulation testing",
           content: (
             <p>
-              I tested the analysis on Linux using saved simulated incidents and
-              synthetic signals. A suggested cause is a hypothesis to
-              investigate. Timing and reliability on physical robots still need
-              hardware tests.
+              I tested the investigation on Linux with saved simulated incidents
+              and synthetic signals. I could check the first change and its
+              confirmation without closing and reopening the explanation. A
+              proposed cause remains a hypothesis. Timing and reliability still
+              need physical hardware tests.
             </p>
           ),
         },

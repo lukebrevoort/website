@@ -2,7 +2,10 @@ import Image from "next/image";
 import interfaceImage from "../../../../public/images/sgafinancewebsite.png";
 import CaseStudy from "../case-study";
 
-export const metadata = { title: "SGA Finance · Luke Brevoort" };
+export const metadata = {
+  title: "SGA Finance · Budget reporting · Luke Brevoort",
+  description: "How a TypeScript app turns a CampusGroups export into review spreadsheets and Senate presentations for oversight of $2.3M in funding.",
+};
 
 export default function SGAFinancePage() {
   return (
