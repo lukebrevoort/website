@@ -40,7 +40,7 @@ export default function CaseStudy({ slug, introduction, caption, sections }: Cas
             <p className={styles.summary}>{introduction}</p>
             <ProjectLinks project={project} />
           </div>
-          <nav className={styles.contents} aria-label="Case study sections">
+          <nav id="sections" tabIndex={-1} className={styles.contents} aria-label="Case study sections">
             {entries.map(({ id, title }) => (
               <Link key={id} prefetch={false} href={`#${id}`}>{title}</Link>
             ))}
@@ -50,15 +50,23 @@ export default function CaseStudy({ slug, introduction, caption, sections }: Cas
             <figcaption>{caption}</figcaption>
           </figure>
         </div>
-        {entries.map(({ id, title, content }) => (
+        {entries.map(({ id, title, content }, position) => (
           <section className={styles.section} key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`}>
-            <h2 id={`${id}-title`}>{title}</h2>
+            <h2 id={`${id}-title`}>
+              <span className={styles.context}>
+                {project.title} · {position + 1} of {entries.length}
+              </span>
+              {title}
+            </h2>
             <div>{content}</div>
           </section>
         ))}
-        <nav className={styles.links} aria-label="After the case study">
+        <nav className={`${styles.links} ${styles.after}`} aria-label="After the case study">
           <Link prefetch={false} href="/resume">Résumé</Link>
           <a href="mailto:luke@brevoort.com">Contact Luke</a>
+          <Link prefetch={false} href="#sections">
+            <span aria-hidden="true">↑&nbsp;</span>Sections
+          </Link>
           <Link href={`/projects/${next.slug}`}>
             Next case study · {next.name} <ArrowUpRight size="1em" aria-hidden="true" />
           </Link>
