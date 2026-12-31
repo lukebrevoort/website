@@ -40,16 +40,16 @@ export default function CaseStudy({ slug, introduction, caption, sections }: Cas
             <p className={styles.summary}>{introduction}</p>
             <ProjectLinks project={project} />
           </div>
+          <nav className={styles.contents} aria-label="Case study sections">
+            {entries.map(({ id, title }) => (
+              <Link key={id} prefetch={false} href={`#${id}`}>{title}</Link>
+            ))}
+          </nav>
           <figure className={styles.sketch} data-project={slug}>
             <div><ProjectSketch slug={slug} /></div>
             <figcaption>{caption}</figcaption>
           </figure>
         </div>
-        <nav className={styles.contents} aria-label="Case study sections">
-          {entries.map(({ id, title }) => (
-            <Link key={id} prefetch={false} href={`#${id}`}>{title}</Link>
-          ))}
-        </nav>
         {entries.map(({ id, title, content }) => (
           <section className={styles.section} key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`}>
             <h2 id={`${id}-title`}>{title}</h2>

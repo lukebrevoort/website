@@ -98,7 +98,10 @@
 .intro {
   grid-template-columns: 1.4fr 1fr;
   align-items: center;
-  margin-bottom: 32px;
+}
+@media (min-width: 801px) {
+  .intro .sketch { grid-area: 1 / 2; }
+  .intro .contents { grid-column: 1 / -1; }
 }
 .summary {
   font-size: clamp(1.125rem, 1.7vw, 1.45rem);
