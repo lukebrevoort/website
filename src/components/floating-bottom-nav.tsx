@@ -20,10 +20,12 @@ const navItems: NavItem[] = [
 
 interface FloatingBottomNavProps {
   currentPath?: string;
+  inline?: boolean;
 }
 
 export function FloatingBottomNav({
   currentPath = "/",
+  inline = false,
 }: FloatingBottomNavProps) {
   const reduced = useReducedMotion();
   const isActive = (href: string) => {
@@ -35,7 +37,7 @@ export function FloatingBottomNav({
 
   return (
     <motion.nav
-      initial={reduced ? false : { y: 100, opacity: 0 }}
+      initial={reduced || inline ? false : { y: 100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{
         type: "spring",
@@ -43,10 +45,11 @@ export function FloatingBottomNav({
         stiffness: 300,
         delay: 0.2,
       }}
-      className="fixed bottom-4 left-0 right-0 flex flex-col justify-center items-center z-50 md:hidden"
+      aria-label="Main"
+      className={`flex justify-center md:hidden ${inline ? "relative z-10 pt-3" : "fixed bottom-4 inset-x-0 z-50"}`}
     >
       <div
-        className="flex items-center gap-1 px-4 py-3 rounded-full shadow-lg border border-white/20"
+        className={`flex items-center gap-1 rounded-full shadow-lg border border-white/20 ${inline ? "px-2 py-1" : "px-4 py-3"}`}
         style={{
           background: "rgba(255, 255, 255, 0.85)",
           backdropFilter: "blur(20px)",

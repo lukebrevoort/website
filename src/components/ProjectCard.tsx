@@ -1,4 +1,5 @@
 "use client"
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react'
 
@@ -59,20 +60,22 @@ export default function ProjectCard({
         >
           <div className="absolute inset-0" style={gradientOverlay} />
           {image ? (
-            <img
+            <Image
               src={image}
-              loading="lazy"
+              width={768}
+              height={432}
+              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 48vw, 400px"
               alt=""
               className={`h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 ${isFeatured ? 'min-h-[220px]' : 'aspect-[16/9]'}`}
             />
           ) : (
             <div
-              className={`flex h-full min-h-[200px] w-full items-center justify-center bg-slate-900/5 ${isFeatured ? '' : 'aspect-[16/9]'}`}
+              className={`flex h-full min-h-20 sm:min-h-[200px] w-full items-center justify-center bg-slate-900/5 ${isFeatured ? '' : 'sm:aspect-[16/9]'}`}
             >
               {emoji ? (
                 <span className="text-6xl leading-none" role="img" aria-label={`${title} icon`}>{emoji}</span>
               ) : logo ? (
-                <img src={logo} alt={`${title} logo`} className="h-16 w-16 object-contain" />
+                <Image src={logo} width={64} height={64} alt="" className="h-16 w-16 object-contain" />
               ) : (
                 <span className="text-2xl font-semibold text-slate-500">{title.split(' ').map((word) => word[0]).join('')}</span>
               )}
