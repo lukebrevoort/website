@@ -1,74 +1,71 @@
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import NotebookHeader from "@/components/notebook-header";
-import ProjectSketch from "@/components/project-sketch";
-import ReturnToWork from "./return-to-work";
 import { selectedWork } from "@/data/selected-work";
+import ReturnToWork from "./return-to-work";
+import { Portrait, Stride } from "./portrait-replay";
 import styles from "./side-b.module.css";
 
 export const metadata = {
   title: "Luke Brevoort · Software Engineer",
-  description: "Selected software projects, writing, and workshop notes by Luke Brevoort.",
+  description: "I’m a Colorado kid studying CS at Stevens. I build tools for robotics, AI evaluation and handwriting on iPad.",
 };
 
 export default function Home() {
   return (
-    <div className="notebook">
+    <div className={`notebook ${styles.page}`}>
       <ReturnToWork />
       <NotebookHeader />
       <main id="content" tabIndex={-1} className="notebook-inner">
         <section className={styles.hero} aria-labelledby="intro">
           <div>
-            <p className={styles.label}>Luke Brevoort / Workshop notes</p>
-            <h1 id="intro" className={styles.title}>
-              Making things.
-              <span>Making sense of things.</span>
-            </h1>
-            <p className={styles.lead}>
-              I’m a software engineer. I build tools for testing coding agents,
-              replaying robot telemetry, and taking notes.
+            <p className={styles.label}>Software engineer · Hoboken, NJ</p>
+            <h1 id="intro">Luke <span>Brevoort</span></h1>
+            <p className={styles.bio}>
+              I’m a Colorado kid studying CS at Stevens. I build tools to test AI,
+              replay simulated robot incidents and take notes by hand.
             </p>
             <div className={styles.actions}>
-              <a href="#work">Selected work <ArrowDown aria-hidden="true" size="1em" /></a>
-              <Link prefetch={false} href="/resume">Résumé <ArrowUpRight aria-hidden="true" size="1em" /></Link>
-              <Link prefetch={false} href="/explore">Explore <ArrowUpRight aria-hidden="true" size="1em" /></Link>
+              <a href="#work">See my work <ArrowDown size={17} aria-hidden="true" /></a>
+              <Link prefetch={false} href="/story">My story <ArrowUpRight size={17} aria-hidden="true" /></Link>
             </div>
           </div>
-          <figure className={styles.photo}>
-            <Image
-              src="/images/hawaii.jpg"
-              alt="A mountain rises above the clouds under a pink sky in Hawaii."
-              width={4032}
-              height={3024}
-              sizes="(max-width: 760px) 92vw, (max-width: 1260px) 30vw, 380px"
-              preload
-            />
-            <figcaption>above the clouds in Hawaii.</figcaption>
-          </figure>
+          <Portrait />
         </section>
-        <section className={styles.work} id="work" tabIndex={-1} aria-labelledby="desk">
-          <div className={styles.row}>
-            <h2 className={styles.label} id="desk">Selected work</h2>
-            <Link prefetch={false} href="/projects">All projects <ArrowUpRight aria-hidden="true" size="1em" /></Link>
+        <section id="work" tabIndex={-1} className={styles.work} aria-labelledby="selected">
+          <div className={styles.bar}>
+            <h2 id="selected">Selected work</h2>
+            <Link prefetch={false} href="/projects">All projects <ArrowUpRight size={17} aria-hidden="true" /></Link>
           </div>
-          <div className={styles.notes}>
-            {selectedWork.map(({ slug, name, headline, summary }, index) => (
-              <Link prefetch={false} key={slug} className={styles.note} data-project={slug} aria-label={`Open case study · ${name}`} href={`/projects/${slug}`}>
-                <h3><span aria-hidden="true">0{index + 1} / </span>{name}</h3>
-                <div className={styles.sketch}><ProjectSketch slug={slug} /></div>
-                <strong>{headline}</strong>
-                <p>{summary}</p>
-                <span className={styles.open}>Open case study <ArrowUpRight aria-hidden="true" size="1em" /></span>
-              </Link>
-            ))}
+          <div className={styles.feature}>
+            <div className={styles.story}>
+              <p className={styles.label}>Robotics · Rust</p>
+              <h3>
+                <Link prefetch={false} href="/projects/blackbox">
+                  Blackbox <ArrowUpRight size={30} aria-hidden="true" />
+                </Link>
+              </h3>
+              <p>What happened before the robot stumbled? I built a recorder to replay telemetry and trace a finding back to the signal.</p>
+              <div className={styles.result}>
+                <strong>432.397 → 22.075 ms</strong>
+                <p>Longest gap between the first two receipts after file rollover in two 30-minute MuJoCo walks on Linux. I moved writes off the capture thread.</p>
+              </div>
+            </div>
+            <Stride />
           </div>
+          {selectedWork.filter(project => project.slug !== "blackbox").map(project => (
+            <Link key={project.slug} className={styles.row} prefetch={false} href={`/projects/${project.slug}`}>
+              <h3>{project.name}</h3>
+              <p>{project.summary}</p>
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          ))}
         </section>
-        <div className={styles.row}>
-          <span className={styles.label}>Off the desk</span>
-          <Link prefetch={false} href="/story">Read my story <ArrowUpRight aria-hidden="true" size="1em" /></Link>
-        </div>
+        <footer className={styles.bar}>
+          <a href="mailto:luke@brevoort.com">luke@brevoort.com</a>
+          <Link prefetch={false} href="/explore">Explore <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        </footer>
       </main>
       <SpeedInsights />
     </div>
