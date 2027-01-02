@@ -70,7 +70,7 @@ export default function ProjectCard({
             />
           ) : (
             <div
-              className={`flex h-full min-h-28 sm:min-h-[200px] w-full items-center justify-center bg-slate-900/5 ${isFeatured ? '' : 'sm:aspect-[16/9]'}`}
+              className={`flex h-full min-h-20 sm:min-h-[200px] w-full items-center justify-center bg-slate-900/5 ${isFeatured ? '' : 'sm:aspect-[16/9]'}`}
             >
               {emoji ? (
                 <span className="text-6xl leading-none" role="img" aria-label={`${title} icon`}>{emoji}</span>

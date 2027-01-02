@@ -49,19 +49,19 @@ export default function ProjectsPage() {
   };
 
   return (
-    <ModernAppSidebar currentPath="/projects" backgroundGradient="bg-[#f7f5f0]">
+    <ModernAppSidebar currentPath="/projects" inlineMobileNav backgroundGradient="bg-[#f7f5f0]">
       <main className={`min-h-screen overflow-hidden ${satoshi.className}`}>
-        <div className="relative border-b border-stone-300/70 bg-[#ede9df] px-5 pb-6 pt-8 sm:px-8 sm:pt-12 lg:px-12">
+        <div className="relative border-b border-stone-300/70 bg-[#ede9df] px-5 pb-3 pt-1 sm:px-8 md:pb-6 md:pt-12 lg:px-12">
           <div className="pointer-events-none absolute inset-0 opacity-35 [background-image:radial-gradient(#897e6d_0.65px,transparent_0.65px)] [background-size:12px_12px]" />
           <div className="relative mx-auto max-w-7xl">
             <motion.p
               initial={reduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-xs font-bold uppercase tracking-[0.32em] text-stone-600"
+              className="hidden text-xs font-bold uppercase tracking-[0.32em] text-stone-600 md:block"
             >
               Selected work
             </motion.p>
-            <motion.div className="mt-4" initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}>
+            <motion.div className="mt-3 md:mt-4" initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}>
               <h1 className={`${crimsonText.className} max-w-4xl text-[clamp(2.25rem,12vw,3rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-stone-900 sm:text-7xl`}>
                 Things I&apos;ve made,
                 <span className="block text-stone-500">and keep making.</span>
@@ -78,7 +78,7 @@ export default function ProjectsPage() {
           </div>
         </div>
 
-        <section className="mx-auto max-w-7xl px-5 py-5 sm:px-8 lg:px-12 lg:py-8">
+        <section className="mx-auto max-w-7xl px-5 py-3 sm:px-8 md:py-5 lg:px-12 lg:py-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative min-w-0 flex-1">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />

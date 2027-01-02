@@ -8,6 +8,7 @@ interface ModernAppSidebarProps {
   currentPath?: string;
   children?: React.ReactNode;
   backgroundGradient?: string;
+  inlineMobileNav?: boolean;
 }
 
 const getDefaultBackground = (path?: string) => {
@@ -29,6 +30,7 @@ export function ModernAppSidebar({
   currentPath,
   children,
   backgroundGradient,
+  inlineMobileNav = false,
 }: ModernAppSidebarProps) {
   const bgClass = backgroundGradient || getDefaultBackground(currentPath);
 
@@ -37,10 +39,11 @@ export function ModernAppSidebar({
       <div className="hidden shrink-0 md:block">
         <ModernSidebar currentPath={currentPath} />
       </div>
-      <div className={`min-w-0 flex-1 pb-24 md:overflow-hidden md:pb-0 ${bgClass}`}>{children}</div>
-      <div className="md:hidden">
-        <FloatingBottomNav currentPath={currentPath} />
+      <div className={`min-w-0 flex-1 md:overflow-hidden ${inlineMobileNav ? "" : "pb-24 md:pb-0"} ${bgClass}`}>
+        {inlineMobileNav && <div className="bg-[#ede9df] md:hidden"><FloatingBottomNav currentPath={currentPath} inline /></div>}
+        {children}
       </div>
+      {!inlineMobileNav && <FloatingBottomNav currentPath={currentPath} />}
     </div>
   );
 }
