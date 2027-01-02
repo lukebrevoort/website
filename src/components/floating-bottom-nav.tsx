@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Home, User, NotebookPen, FolderKanban, Sparkles } from "lucide-react";
 
 interface NavItem {
@@ -25,6 +25,7 @@ interface FloatingBottomNavProps {
 export function FloatingBottomNav({
   currentPath = "/",
 }: FloatingBottomNavProps) {
+  const reduced = useReducedMotion();
   const isActive = (href: string) => {
     if (href === "/?return=work") {
       return currentPath === "/";
@@ -34,7 +35,7 @@ export function FloatingBottomNav({
 
   return (
     <motion.nav
-      initial={{ y: 100, opacity: 0 }}
+      initial={reduced ? false : { y: 100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{
         type: "spring",
@@ -63,7 +64,8 @@ export function FloatingBottomNav({
               key={item.href}
               href={item.href}
               className="relative flex flex-col items-center justify-center p-2 rounded-full transition-colors"
-              whileTap={{ scale: 0.9 }}
+              aria-current={active ? "page" : undefined}
+              whileTap={reduced ? undefined : { scale: 0.9 }}
               style={{
                 minWidth: "48px",
               }}
@@ -79,7 +81,7 @@ export function FloatingBottomNav({
                 {/* Active indicator dot */}
                 {active && (
                   <motion.div
-                    layoutId="activeIndicator"
+                    layoutId={reduced ? undefined : "activeIndicator"}
                     className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-blue-600 rounded-full"
                     initial={false}
                     transition={{

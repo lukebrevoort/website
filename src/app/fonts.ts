@@ -20,6 +20,7 @@ export const lukesFont = localFont({
 })
 
 export const crimsonText = Crimson_Text({
+  preload: false,
   weight: '400',
   subsets: ['latin'],
   variable: '--font-crimson',
@@ -27,6 +28,7 @@ export const crimsonText = Crimson_Text({
 })
 
 export const satoshi = localFont({
+  preload: false,
   src: [
     {
       path: '../fonts/Satoshi-Regular.otf',

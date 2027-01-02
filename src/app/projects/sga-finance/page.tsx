@@ -37,7 +37,7 @@ export default function SGAFinancePage() {
       <ProjectHero
         eyebrow="Operations automation"
         title="SGA Finance Platform"
-        description="A document-automation platform for Stevens SGA Finance that turns CampusGroups exports into review-ready weekly spreadsheets and Senate-ready budget-request presentations."
+        description={project.description}
         accentColor={project.primaryColor}
         actions={
           [
@@ -129,9 +129,9 @@ export default function SGAFinancePage() {
               description: "Slides and spreadsheets stay in sync.",
             },
             {
-              label: "Workflow",
-              value: "Faster",
-              description: "Reduces repetitive formatting work.",
+              label: "Oversight",
+              value: "$2.3M",
+              description: "Funding overseen by Stevens SGA Finance.",
             },
             {
               label: "Output",

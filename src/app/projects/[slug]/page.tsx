@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   ProjectBulletList,
@@ -12,6 +13,18 @@ import {
 import { getProjectBySlug } from "@/data/projects";
 
 const projectHighlights: Record<string, string[]> = {
+  foundry: [
+    "I made the team size, coding harness and skill setup configurable so I could compare runs on the same task.",
+    "An independent grader checks the submitted patch. Replayable traces connect the outcome to the run and its reported cost.",
+  ],
+  blackbox: [
+    "I built a recorder in Rust and an offline viewer to trace a simulated incident back to its telemetry.",
+    "File rollover could interrupt capture. I moved file writes off the capture thread and compared two 30-minute Linux MuJoCo walks.",
+  ],
+  folio: [
+    "I integrated PencilKit handwriting with page and library navigation in a native iPad notebook.",
+    "The editing workflow includes lasso selection, erasing and working with PDF pages.",
+  ],
   malcom: [
     "Acts as the controlled execution layer for a remote Mac-based personal coding and assistant host, while Hermes remains the conversational orchestrator.",
     "Maintains the source-of-truth session registry, workspace layout, logs, and policy controls so long-running work stays inspectable and recoverable.",
@@ -32,6 +45,13 @@ const projectHighlights: Record<string, string[]> = {
   ],
 };
 
+const findings: Record<string, string> = {
+  foundry: "On one Python task, five patches passed all 197 upstream tests but failed the requested-behavior checks. The other five did not load. This example shows why I check the requested change separately. It cannot rank the agents.",
+  blackbox: "The longest observed gap between the first two receipts after rollover fell from 432.397 ms to 22.075 ms. Each run matched all 90,000 observer records. These are simulated walks, and hardware reliability remains unverified.",
+  folio: "I tested the core notebook on an iPad. Later editing and PDF workflows still need device-level acceptance testing.",
+  dispatch: "This project is archived. The original collaboration work is preserved here for reference.",
+};
+
 const projectMedia: Record<string, { src: string; alt: string; caption: string }> = {
   malcom: {
     src: "/images/malcom-architecture.svg",
@@ -48,6 +68,7 @@ const projectMedia: Record<string, { src: string; alt: string; caption: string }
 export default function ProjectPage() {
   const params = useParams<{ slug: string }>();
   const router = useRouter();
+  const [active, setActive] = useState("#overview");
   const project = getProjectBySlug(params.slug);
 
   if (!project) {
@@ -55,11 +76,13 @@ export default function ProjectPage() {
     return null;
   }
 
+  const finding = findings[project.slug];
+  const focus = project.status === "archived" ? "Archive" : finding ? "Validation" : "Focus";
   const highlights = projectHighlights[project.slug] ?? [project.description];
   const media = projectMedia[project.slug];
   const navigation = [
     { name: "Overview", href: "#overview" },
-    { name: "Focus", href: "#focus" },
+    { name: focus, href: "#focus" },
     { name: "Stack", href: "#stack" },
   ];
 
@@ -67,8 +90,8 @@ export default function ProjectPage() {
     <ProjectPageShell
       project={project}
       navigation={navigation}
-      activeItem="#overview"
-      onItemClick={(href) => document.querySelector(href)?.scrollIntoView({ behavior: "smooth" })}
+      activeItem={active}
+      onItemClick={setActive}
     >
       <ProjectHero
         eyebrow={`${project.category} · ${project.status.replace("-", " ")}`}
@@ -82,10 +105,8 @@ export default function ProjectPage() {
           {media && <ProjectMedia {...media} />}
         </div>
       </ProjectSection>
-      <ProjectSection id="focus" eyebrow="Now" title="Current focus">
-        <p>
-          This is active work. The portfolio entry will evolve as the project reaches new milestones and there is more to share.
-        </p>
+      <ProjectSection id="focus" eyebrow={finding ? "Status" : "Now"} title={finding ? focus : "Current focus"}>
+        <p>{finding ?? "This is active work. The portfolio entry will evolve as the project reaches new milestones and there is more to share."}</p>
       </ProjectSection>
       <ProjectSection id="stack" eyebrow="Tools" title="Built with">
         <ProjectTagList items={project.technologies} />
