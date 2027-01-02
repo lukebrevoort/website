@@ -72,7 +72,6 @@ export default function LandingStory() {
   const pointerFrame = useRef(0);
   const [showNavigation, setShowNavigation] = useState(false);
   const [activeChapter, setActiveChapter] = useState(-1);
-  const [heroReady, setHeroReady] = useState(false);
 
   useEffect(() => {
     const exploreSection = exploreRef.current;
@@ -233,7 +232,7 @@ export default function LandingStory() {
       </div>
 
       <section
-        className={`${styles.hero} ${heroReady ? styles.heroReady : ""}`}
+        className={styles.hero}
         aria-labelledby="landing-title"
         onPointerMove={handlePointerMove}
         onPointerLeave={resetPointer}
@@ -245,8 +244,6 @@ export default function LandingStory() {
           preload
           sizes="100vw"
           className={styles.heroImage}
-          onLoad={() => setHeroReady(true)}
-          onError={() => setHeroReady(true)}
         />
         <div className={styles.heroShade} />
         <div className={styles.heroContent}>
@@ -262,10 +259,11 @@ export default function LandingStory() {
             Software engineering, applied research, and personal tools for
             making complicated work more legible.
           </p>
-          <a className={styles.scrollPrompt} href="#story">
-            <span>Read the story</span>
-            <ArrowDown aria-hidden="true" size={18} />
-          </a>
+          <nav className={styles.quickLinks} aria-label="Portfolio">
+            <Link prefetch={false} href="/projects">Projects</Link>
+            <Link prefetch={false} href="/resume">Résumé</Link>
+            <a href="#story">Read the story <ArrowDown aria-hidden="true" size={16} /></a>
+          </nav>
         </div>
         <p className={styles.heroIndex} aria-hidden="true">
           01—05

@@ -33,18 +33,14 @@ export function ModernAppSidebar({
   const bgClass = backgroundGradient || getDefaultBackground(currentPath);
 
   return (
-    <>
-      {/* Mobile Layout - Hidden on desktop */}
-      <div className="min-h-screen flex flex-col md:hidden">
-        <div className={`flex-1 pb-24 ${bgClass}`}>{children}</div>
+    <div className="flex min-h-screen">
+      <div className="hidden shrink-0 md:block">
+        <ModernSidebar currentPath={currentPath} />
+      </div>
+      <div className={`min-w-0 flex-1 pb-24 md:overflow-hidden md:pb-0 ${bgClass}`}>{children}</div>
+      <div className="md:hidden">
         <FloatingBottomNav currentPath={currentPath} />
       </div>
-
-      {/* Desktop Layout - Hidden on mobile */}
-      <div className="min-h-screen hidden md:flex">
-        <ModernSidebar currentPath={currentPath} />
-        <div className={`flex-1 overflow-hidden ${bgClass}`}>{children}</div>
-      </div>
-    </>
+    </div>
   );
 }

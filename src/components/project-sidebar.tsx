@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { ChevronLeft, Menu, X } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -31,9 +31,30 @@ export default function ProjectSidebar({
   onItemClick,
   children
 }: ProjectSidebarProps) {
+  const trigger = useRef<HTMLButtonElement>(null)
+  const close = useRef<HTMLButtonElement>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [isCollapsed, setIsCollapsed] = useState(true)
   const [showActiveState, setShowActiveState] = useState(false)
+
+  useEffect(() => {
+    if (!sidebarOpen) return
+    close.current?.focus()
+    function dismiss(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setSidebarOpen(false)
+        requestAnimationFrame(() => trigger.current?.focus())
+      }
+    }
+    const desktop = window.matchMedia('(min-width: 768px)')
+    const closeOnResize = () => { if (desktop.matches) setSidebarOpen(false) }
+    desktop.addEventListener('change', closeOnResize)
+    window.addEventListener('keydown', dismiss)
+    return () => {
+      desktop.removeEventListener('change', closeOnResize)
+      window.removeEventListener('keydown', dismiss)
+    }
+  }, [sidebarOpen])
 
   // Handle active state visibility timing
   useEffect(() => {
@@ -52,14 +73,14 @@ export default function ProjectSidebar({
 
   // Generate CSS-in-JS gradient styles based on provided colors
   const getGradientStyle = (opacity1: number = 0.3, opacity2: number = 0.4, opacity3: number = 0.25) => ({
-    background: `linear-gradient(135deg, ${primaryColor}${Math.round(opacity1 * 255).toString(16).padStart(2, '0')}, ${secondaryColor}${Math.round(opacity2 * 255).toString(16).padStart(2, '0')}, ${primaryColor}${Math.round(opacity3 * 255).toString(16).padStart(2, '0')})`,
+    background: `linear-gradient(#15223299, #15223299), linear-gradient(135deg, ${primaryColor}${Math.round(opacity1 * 255).toString(16).padStart(2, '0')}, ${secondaryColor}${Math.round(opacity2 * 255).toString(16).padStart(2, '0')}, ${primaryColor}${Math.round(opacity3 * 255).toString(16).padStart(2, '0')})`,
     backdropFilter: 'blur(20px)',
     WebkitBackdropFilter: 'blur(20px)',
     border: '1px solid rgba(255, 255, 255, 0.2)',
   })
 
   const getMobileGradientStyle = () => ({
-    background: `linear-gradient(135deg, ${primaryColor}26, ${secondaryColor}33, ${primaryColor}1A)`,
+    background: `linear-gradient(#15223299, #15223299), linear-gradient(135deg, ${primaryColor}26, ${secondaryColor}33, ${primaryColor}1A)`,
     backdropFilter: 'blur(20px)',
     WebkitBackdropFilter: 'blur(20px)',
     border: '1px solid rgba(255, 255, 255, 0.2)',
@@ -72,18 +93,18 @@ export default function ProjectSidebar({
   return (
     <>
       {/* Mobile sidebar overlay */}
-      <div className={`fixed inset-0 z-50 md:hidden transition-opacity duration-300 ${sidebarOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+      <div inert={!sidebarOpen} className={`fixed inset-0 z-50 md:hidden transition-opacity duration-300 ${sidebarOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
         <div 
           className={`fixed inset-0 bg-black/30 backdrop-blur-sm transition-opacity duration-300 ${sidebarOpen ? 'opacity-100' : 'opacity-0'}`}
           onClick={() => setSidebarOpen(false)} 
         />
         <div 
-          className={`fixed inset-y-0 left-0 flex w-80 flex-col shadow-2xl transform transition-transform duration-300 ease-out ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}
+          className={`fixed inset-y-0 left-0 flex w-80 max-w-full overflow-y-auto flex-col shadow-2xl transform transition-transform duration-300 ease-out ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}
           style={getMobileGradientStyle()}
         >
           {/* Mobile shimmer overlay */}
           <div 
-            className="absolute inset-0 opacity-10 pointer-events-none"
+            className="motion-reduce:!animate-none absolute inset-0 opacity-10 pointer-events-none"
             style={{
               background: 'linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%)',
               animation: 'shimmer 4s infinite',
@@ -101,7 +122,9 @@ export default function ProjectSidebar({
               <div className="relative group">
                 <div className="absolute inset-0 rounded-full bg-transparent group-hover:bg-gradient-to-r group-hover:from-white/10 group-hover:to-white/5 group-hover:backdrop-blur-sm transition-all duration-300" />
                 <button 
-                  onClick={() => setSidebarOpen(false)}
+                  ref={close}
+                  aria-label="Close project navigation"
+                  onClick={() => { setSidebarOpen(false); requestAnimationFrame(() => trigger.current?.focus()) }}
                   className="relative w-8 h-8 p-0 bg-transparent hover:bg-transparent text-white hover:text-white border-0 rounded-full flex items-center justify-center transition-colors duration-300"
                 >
                   <X className="h-4 w-4" />
@@ -141,7 +164,8 @@ export default function ProjectSidebar({
                       e.preventDefault();
                       onItemClick(item.href);
                       setSidebarOpen(false);
-                      document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
+                      requestAnimationFrame(() => trigger.current?.focus());
+                      document.querySelector(item.href)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
                     }}
                     className={`relative block px-4 py-3 rounded-lg text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 ${
                       isActive
@@ -160,7 +184,7 @@ export default function ProjectSidebar({
 
       {/* Desktop sidebar */}
       <div 
-        className={`hidden md:fixed md:inset-y-0 md:flex md:flex-col shadow-2xl transition-all duration-500 ease-in-out ${
+        className={`hidden overflow-y-auto md:fixed md:inset-y-0 md:flex md:flex-col shadow-2xl transition-all duration-500 ease-in-out ${
           isCollapsed ? 'md:w-20' : 'md:w-64'
         }`}
         onMouseEnter={() => setIsCollapsed(false)}
@@ -169,7 +193,7 @@ export default function ProjectSidebar({
       >
         {/* Desktop shimmer overlay */}
         <div 
-          className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+          className="motion-reduce:!animate-none absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none"
           style={{
             background: 'linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%)',
             animation: 'shimmer 3s infinite',
@@ -223,7 +247,8 @@ export default function ProjectSidebar({
             {isCollapsed && (
               <div className="flex justify-center">
                 <Link 
-                  href="/projects" 
+                  href="/projects"
+                  aria-label="Back to Projects"
                   className="w-8 h-8 flex items-center justify-center text-white hover:text-white transition-colors duration-300 group"
                 >
                   <div className="relative">
@@ -245,10 +270,12 @@ export default function ProjectSidebar({
                   <div key={item.href} className="relative group">
                     <a
                       href={item.href}
+                      aria-label={item.name}
+                      title={item.name}
                       onClick={(e) => {
                         e.preventDefault();
                         onItemClick(item.href);
-                        document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
+                        document.querySelector(item.href)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
                       }}
                       className={`relative flex items-center rounded-lg text-sm font-bold hover:-translate-y-0.5 ${
                         isActive && !isCollapsed && showActiveState
@@ -258,7 +285,8 @@ export default function ProjectSidebar({
                       style={!isCollapsed ? { animationDelay: `${0.4 + itemIndex * 0.05}s` } : {}}
                     >
                       {isCollapsed && (
-                        <div className="w-6 h-6 flex items-center justify-center">
+                        <div className="w-6 h-6 flex items-center justify-center" aria-hidden="true">
+                          {String(itemIndex + 1).padStart(2, "0")}
                         </div>
                       )}
                       {!isCollapsed && (
@@ -290,10 +318,13 @@ export default function ProjectSidebar({
       </div>
 
       {/* Mobile toggle button */}
-      <div className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-gray-200 bg-white px-4 shadow-sm md:hidden">
+      <div inert={sidebarOpen} className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-gray-200 bg-white px-4 shadow-sm md:hidden">
         <button
           type="button"
-          className="text-gray-700"
+          ref={trigger}
+          aria-label="Open project navigation"
+          aria-expanded={sidebarOpen}
+          className="grid h-11 w-11 place-items-center text-gray-700"
           onClick={() => setSidebarOpen(true)}
         >
           <Menu className="h-6 w-6" />
@@ -304,7 +335,7 @@ export default function ProjectSidebar({
       </div>
 
       {/* Main content wrapper */}
-      <div className={`transition-all duration-500 ease-in-out ${isCollapsed ? 'md:pl-20' : 'md:pl-64'}`}>
+      <div inert={sidebarOpen} className={`transition-all duration-500 ease-in-out ${isCollapsed ? 'md:pl-20' : 'md:pl-64'}`}>
         {children}
       </div>
     </>

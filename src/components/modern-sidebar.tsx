@@ -1,5 +1,6 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import React, { useState } from "react";
 import { projects, getFeaturedProjects } from "@/data/projects";
 
@@ -7,18 +8,10 @@ import {
   User,
   Folder,
   FileText,
-  Wrench,
-  Newspaper,
-  BarChart3,
-  MessageSquare,
-  Globe,
   ChevronRight,
-  Menu,
   Bot,
-  BookOpen,
   NotebookPen,
   BookText,
-  PieChart,
   LaptopMinimalCheck,
   SquareTerminal,
   MoreHorizontal,
@@ -52,9 +45,13 @@ interface NavSection {
 // Function to get appropriate icon for each project
 const getProjectIcon = (
   slug: string,
-  title: string,
 ): React.ComponentType<{ className?: string }> => {
   switch (slug) {
+    case "blackbox":
+      return Activity;
+    case "foundry":
+      return Brain;
+    case "folio":
     case "canvas-notion":
       return BookText;
     case "sentiment":
@@ -87,7 +84,7 @@ const generateProjectNavItems = (): NavItem[] => {
   const featuredProjects = getFeaturedProjects();
   const projectItems: NavItem[] = featuredProjects.map((project) => ({
     title: project.title,
-    icon: getProjectIcon(project.slug, project.title),
+    icon: getProjectIcon(project.slug),
     href: `/projects/${project.slug}`,
   }));
 
@@ -104,6 +101,13 @@ const generateProjectNavItems = (): NavItem[] => {
 };
 
 // Pre-generate nav sections to avoid recalculation on every render
+const avatar = getImageProps({
+  src: "/images/avatar.jpg",
+  width: 32,
+  height: 32,
+  alt: "Luke Brevoort",
+}).props;
+
 const projectNavItems = generateProjectNavItems();
 
 const navSections: NavSection[] = [
@@ -137,6 +141,8 @@ export function ModernSidebar({
       className={`sticky top-0 h-screen backdrop-blur-xl bg-white/10 border-r border-white/20 transition-all duration-300 ease-in-out flex flex-col shadow-2xl shadow-black/5 z-40 ${
         isCollapsed ? "w-16" : "w-64"
       }`}
+      onFocus={() => setIsCollapsed(false)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setIsCollapsed(true); }}
       onMouseEnter={() => setIsCollapsed(false)}
       onMouseLeave={() => setIsCollapsed(true)}
       style={{
@@ -148,7 +154,7 @@ export function ModernSidebar({
     >
       {/* Shimmer overlay */}
       <div
-        className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        className="motion-reduce:!animate-none absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
           background:
             "linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%)",
@@ -166,6 +172,7 @@ export function ModernSidebar({
               className={`relative p-0 bg-transparent hover:bg-white/10 border-0 transition-all duration-300 ${
                 isCollapsed ? "w-8 h-8" : "w-8 h-8"
               }`}
+              aria-label="Return to Luke’s portfolio"
               onClick={() => (window.location.href = "/?return=work")}
             >
               <Avatar
@@ -173,7 +180,7 @@ export function ModernSidebar({
                   isCollapsed ? "h-6 w-6 ring-1" : "h-8 w-8 ring-2"
                 }`}
               >
-                <AvatarImage src="/images/avatar.jpg" alt="Luke Brevoort" />
+                <AvatarImage {...avatar} alt={avatar.alt} />
                 <AvatarFallback
                   className={`bg-transparent text-white transition-all duration-300 ${
                     isCollapsed ? "text-xs" : ""
@@ -252,6 +259,7 @@ export function ModernSidebar({
                     </div>
 
                     <Button
+                      aria-label={item.title}
                       variant="ghost"
                       className={`relative w-full justify-start h-9 px-3 transition-all duration-300 border-0 bg-transparent hover:bg-transparent ${
                         isActive
