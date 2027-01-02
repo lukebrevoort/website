@@ -41,7 +41,10 @@ function shuffleArray<T>(array: readonly T[]): T[] {
 }
 
 function getRandomRow(): readonly typeof CANVAS_STARTER_PROMPTS[number][] {
-  const nonSurprise = CANVAS_STARTER_PROMPTS.filter((p) => p.id !== "surprise");
+  // Retain the archived Dispatch material for direct questions only.
+  const nonSurprise = CANVAS_STARTER_PROMPTS.filter(
+    (p) => p.id !== "surprise" && p.id !== "dispatch",
+  );
   const shuffled = shuffleArray(nonSurprise);
   const picks = shuffled.slice(0, PROMPTS_PER_ROW - 1);
   const surpriseMe = CANVAS_STARTER_PROMPTS.find((p) => p.id === "surprise")!;
@@ -135,6 +138,7 @@ export default function HomepageWhiteboard({
   const restoreLauncherFocusRef = useRef(false);
   const shellRef = useRef<HTMLElement | null>(null);
   const [contractLabActive, setContractLabActive] = useState(false);
+  const [presetSummary, setPresetSummary] = useState("");
   const [agentMessage, setAgentMessage] = useState("");
   const [pendingPatch, setPendingPatch] = useState<PendingAgentPatch | null>(null);
   const [sketchFeedback, setSketchFeedback] = useState<SketchFeedbackState | null>(null);
@@ -471,6 +475,7 @@ export default function HomepageWhiteboard({
           return;
         }
 
+        setPresetSummary(validation.value.patch.summary);
         recordTurn(nextQuestion, validation.value.patch.summary);
         turn.current += 1;
         setAgentMessage("");
@@ -735,6 +740,7 @@ export default function HomepageWhiteboard({
     canvasSnapshot.current?.clearPatchPreview();
     canvasSnapshot.current?.resetBoard();
     priorTurns.current = [];
+    setPresetSummary("");
     turn.current = 0;
     setBoardHasContent(false);
     setPendingPatch(null);
@@ -787,6 +793,9 @@ export default function HomepageWhiteboard({
 
       <section className={styles.canvas} aria-label="Luke's project exploration canvas">
         <ExcalidrawCanvas onSnapshot={handleSnapshot} />
+        <div className="sr-only" role="status" aria-atomic="true">
+          {presetSummary && `Preset drawn. ${presetSummary}`}
+        </div>
 
         {canvasDebugEnabled && (
           <CanvasContractLab

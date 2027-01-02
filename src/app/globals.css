@@ -150,3 +150,30 @@ body {
     display: none;
   }
 }
+
+.notebook {
+  --hand: var(--font-luke), cursive;
+  min-height: 100vh;
+  font-family: var(--font-geist-sans), sans-serif;
+  color: #223e79;
+  background: #fff8e7 radial-gradient(circle, #cabb9f .7px, transparent .95px) 8px 8px / 19px 19px;
+}
+
+.notebook-inner {
+  width: calc(100% - 2 * clamp(16px, 4vw, 56px));
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.notebook :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notebook *, .notebook *::before, .notebook *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

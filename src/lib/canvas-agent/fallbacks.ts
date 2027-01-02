@@ -465,40 +465,34 @@ const STORIES: Record<CanvasStarterId, StoryPatch> = {
     summary:
       "while_unemployed: AI mock interviewer with live code analysis and voice — earned a 100% class evaluation.",
     operations: [
-      textNode("new:title", box(50, 35, 900, 55), "while_unemployed — AI interviewer reacts to your code in real time", {
+      textNode("new:title", box(50, 35, 900, 55), "while_unemployed — AI mock interviewer with live code analysis\n100% class evaluation · while-unemployed.vercel.app", {
         theme: "accent",
         weight: "bold",
       }),
-      note("new:next", box(50, 120, 200, 140), "Next.js UI\ncandidate experience\ncode editor", {
+      note("new:next", box(45, 235, 220, 150), "Next.js UI\ncandidate experience\ncode editor", {
         theme: "info",
         fill: "hachure",
       }),
-      note("new:fastapi", box(290, 120, 200, 140), "FastAPI backend\ninterviewer logic\nOpenAI", {
+      note("new:fastapi", box(735, 235, 220, 150), "FastAPI backend\ninterviewer logic\nOpenAI", {
         theme: "warning",
         fill: "solid",
       }),
-      note("new:socket", box(530, 120, 220, 140), "Socket.IO\nlive events\nas you code", {
+      note("new:socket", box(390, 235, 220, 150), "Socket.IO\nlive events\nas you code", {
         theme: "success",
         fill: "hachure",
       }),
-      note("new:voice", box(790, 120, 160, 140), "Voice input\nspoken answers\nrealistic practice", {
+      note("new:voice", box(390, 610, 220, 150), "Voice input\nspoken answers\nrealistic practice", {
         theme: "muted",
         fill: "solid",
       }),
-      note("new:supabase", box(290, 330, 200, 130), "Supabase\nsessions\nauth", {
+      note("new:supabase", box(45, 610, 220, 150), "Supabase\nsessions\nauth", {
         theme: "info",
         fill: "hachure",
       }),
-      note("new:react", box(530, 330, 220, 130), "Live analysis\nreacts as you type\nnot after submit", {
+      note("new:react", box(735, 610, 220, 150), "Live analysis\nreacts as you type\nnot after submit", {
         theme: "warning",
         fill: "solid",
       }),
-      textNode(
-        "new:aside",
-        box(50, 510, 900, 70),
-        "Next.js + FastAPI + Socket.IO + OpenAI. MVP earned 100%. Live at while-unemployed.vercel.app",
-        { theme: "ink" },
-      ),
       connect("new:w1", "new:next", "new:socket", "code stream", { theme: "info" }),
       connect("new:w2", "new:socket", "new:fastapi", "realtime", { theme: "warning" }),
       connect("new:w3", "new:voice", "new:socket", "voice", { theme: "muted", stroke: "dashed" }),
@@ -509,9 +503,9 @@ const STORIES: Record<CanvasStarterId, StoryPatch> = {
 
   "sga-finance": {
     summary:
-      "SGA Finance Platform: CampusGroups exports become review-ready Sheets and Senate-ready Slides — now handling over $2.5M.",
+      "SGA Finance uses CampusGroups exports to generate Sheets and Slides for oversight of $2.3M in funding.",
     operations: [
-      textNode("new:title", box(50, 35, 900, 55), "SGA Finance — $2.5M automated, one export at a time", {
+      textNode("new:title", box(50, 35, 900, 55), "SGA Finance — reports for $2.3M in funding", {
         theme: "accent",
         weight: "bold",
       }),
@@ -535,7 +529,7 @@ const STORIES: Record<CanvasStarterId, StoryPatch> = {
         theme: "muted",
         fill: "solid",
       }),
-      note("new:scale", box(550, 330, 400, 130), "Production use\n$2.5M+ handled\nno more manual formatting", {
+      note("new:scale", box(550, 330, 400, 130), "Budget oversight\nSGA oversees $2.3M\nReports from one export", {
         theme: "warning",
         fill: "hachure",
       }),
@@ -631,42 +625,36 @@ const STORIES: Record<CanvasStarterId, StoryPatch> = {
     summary:
       "Six principles across Luke's work: local ownership, visible seams, recoverable state, calm interfaces, constrained automation, human approval for consequential moves.",
     operations: [
-      textNode("new:title", box(50, 40, 900, 55), "Principles — the philosophy that runs through every project", {
+      textNode("new:title", box(50, 40, 900, 55), "Six principles behind Orca, MALCOM and Zen80", {
         theme: "accent",
         weight: "bold",
       }),
-      note("new:p1", box(50, 130, 180, 110), "Local ownership\ntools live close\nto the person", {
+      note("new:p1", box(50, 160, 180, 110), "Local ownership\ntools live close\nto the person", {
         theme: "info",
         fill: "hachure",
       }),
-      note("new:p2", box(270, 130, 180, 110), "Visible seams\nknow what the\nsystem is doing", {
+      note("new:p2", box(270, 160, 180, 110), "Visible seams\nknow what the\nsystem is doing", {
         theme: "warning",
         fill: "solid",
       }),
-      note("new:p3", box(490, 130, 180, 110), "Recoverable state\ndisconnect-tolerant\nnever lose work", {
+      note("new:p3", box(490, 160, 180, 110), "Recover work\nafter a lost\nconnection", {
         theme: "success",
         fill: "hachure",
       }),
-      note("new:p4", box(710, 130, 180, 110), "Calm interfaces\nquiet motion\nno noise", {
+      note("new:p4", box(710, 160, 180, 110), "Calm interfaces\nquiet motion\nno noise", {
         theme: "muted",
         fill: "solid",
       }),
-      note("new:p5", box(120, 300, 200, 110), "Constrained\nautomation\ndo less, better", {
+      note("new:p5", box(120, 660, 200, 110), "Constrained\nautomation\ndo less, better", {
         theme: "accent",
         fill: "hachure",
       }),
-      note("new:p6", box(370, 300, 200, 110), "Human approval\nfor consequential\nmoves", {
+      note("new:p6", box(370, 660, 200, 110), "Human approval\nfor consequential\nmoves", {
         theme: "danger",
         fill: "solid",
       }),
-      note("new:question", box(610, 300, 300, 110), "The core question:\nhow does software hand agency back,\nnot take it away?",
+      note("new:question", box(610, 660, 300, 110), "The core question:\nhow does software hand agency back,\nnot take it away?",
         { theme: "ink", fill: "solid" },
-      ),
-      textNode(
-        "new:aside",
-        box(50, 460, 900, 60),
-        "From Orca to MALCOM to Zen80: same instinct applied to different friction points.",
-        { theme: "ink" },
       ),
       connect("new:pr1", "new:p1", "new:question", undefined, { theme: "info", stroke: "dashed" }),
       connect("new:pr2", "new:p2", "new:question", undefined, { theme: "warning", stroke: "dashed" }),

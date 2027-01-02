@@ -1,25 +1,25 @@
-"use client"
-
 import { Geist, Geist_Mono, Crimson_Text } from "next/font/google"
 import localFont from 'next/font/local'
 
-// Remove berkshireSwash and its export
 export const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 })
 
 export const geistMono = Geist_Mono({
+  preload: false,
   variable: "--font-geist-mono",
   subsets: ["latin"],
 })
 
 export const lukesFont = localFont({
+  variable: '--font-luke',
   src: '../fonts/Luke Brevoort Regular Font.otf',
   display: 'swap',
 })
 
 export const crimsonText = Crimson_Text({
+  preload: false,
   weight: '400',
   subsets: ['latin'],
   variable: '--font-crimson',
@@ -27,6 +27,7 @@ export const crimsonText = Crimson_Text({
 })
 
 export const satoshi = localFont({
+  preload: false,
   src: [
     {
       path: '../fonts/Satoshi-Regular.otf',

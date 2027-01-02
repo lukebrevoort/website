@@ -102,7 +102,7 @@ export const CANVAS_STARTER_PROMPTS = [
   {
     id: "sga-finance",
     prompt: "Show the SGA Finance platform",
-    note: "$2.5M automation",
+    note: "$2.3M oversight",
     tilt: "-.9deg",
     followUps: [
       "Draw one input fanning to two outputs",

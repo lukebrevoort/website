@@ -7,8 +7,8 @@ export interface Project {
   demoUrl?: string;
   githubUrl?: string;
   slug: string;
-  status: "completed" | "in-progress" | "planned";
-  date: string;
+  status: "completed" | "in-progress" | "planned" | "archived";
+  date?: string;
   category: string;
   featured: boolean;
   // Project sidebar customization
@@ -19,6 +19,48 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "14",
+    title: "Foundry",
+    description:
+      "I built a platform to benchmark teams of 1–5 coding agents with configurable harnesses, independent grading and replayable traces. I compare token counts and reported cost across matched runs.",
+    technologies: ["Coding agents", "Benchmarking"],
+    slug: "foundry",
+    status: "in-progress",
+    category: "AI/ML",
+    featured: true,
+    logo: "/file.svg",
+    primaryColor: "#223e79",
+    secondaryColor: "#a5361c",
+  },
+  {
+    id: "13",
+    title: "Blackbox",
+    description:
+      "I built a Rust recorder to replay robot telemetry offline and inspect signal changes visually. I tested incident analysis in simulation.",
+    technologies: ["Rust"],
+    slug: "blackbox",
+    status: "in-progress",
+    category: "Robotics",
+    featured: true,
+    logo: "/file.svg",
+    primaryColor: "#223e79",
+    secondaryColor: "#a5361c",
+  },
+  {
+    id: "12",
+    title: "Folio",
+    description:
+      "I built a native iPad notebook with PencilKit ink, page navigation and editing. I’m extending it to library and PDF workflows.",
+    technologies: ["iPad", "PDF"],
+    slug: "folio",
+    status: "in-progress",
+    category: "Productivity",
+    featured: true,
+    logo: "/file.svg",
+    primaryColor: "#223e79",
+    secondaryColor: "#a5361c",
+  },
   {
     id: "1",
     title: "Personal Website",
@@ -79,7 +121,7 @@ export const projects: Project[] = [
     status: "in-progress",
     date: "June 2026 – Present",
     category: "AI/ML",
-    featured: true,
+    featured: false,
     logo: "/icons/malcom.svg",
     emoji: "🤖",
     primaryColor: "#1d4ed8",
@@ -105,7 +147,7 @@ export const projects: Project[] = [
     status: "in-progress",
     date: "July 2026 – Present",
     category: "Web Development",
-    featured: true,
+    featured: false,
     logo: "/icons/orca-mail.svg",
     githubUrl: "https://github.com/lukebrevoort/orca",
     primaryColor: "#0f766e",
@@ -125,10 +167,10 @@ export const projects: Project[] = [
       "Product Design",
     ],
     slug: "dispatch",
-    status: "in-progress",
-    date: "2026 – Present",
+    status: "archived",
+    date: "2026",
     category: "Collaboration",
-    featured: true,
+    featured: false,
     logo: "/icons/dispatch-logo-cropped.png",
     githubUrl: "https://github.com/selfcontained/dispatch",
     primaryColor: "#7c3aed",
@@ -258,7 +300,7 @@ export const projects: Project[] = [
     id: "8",
     title: "SGA Finance Platform",
     description:
-      "A document-automation platform for Stevens SGA Finance that turns CampusGroups exports into review-ready weekly spreadsheets and Senate-ready budget-request presentations.",
+      "I automated weekly budget reports for Stevens SGA. One CampusGroups export generates spreadsheets and Senate presentations for oversight of $2.3M in funding.",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -271,11 +313,11 @@ export const projects: Project[] = [
     status: "completed",
     date: "2025",
     category: "FinTech",
-    featured: false,
+    featured: true,
     logo: "/images/sgalogo.jpeg",
     image: "/images/sgalogo.jpeg",
     githubUrl: "https://github.com/lukebrevoort/sga-finance-platform",
-    demoUrl: "https://sga-finance-platorm.vercel.app",
+    demoUrl: "https://sga-finance.vercel.app/",
     primaryColor: "#16a34a",
     secondaryColor: "#0f172a",
   },
@@ -294,7 +336,7 @@ export const getProjectsByCategory = (category: string): Project[] => {
 };
 
 export const getProjectsByStatus = (
-  status: "completed" | "in-progress" | "planned",
+  status: Project["status"],
 ): Project[] => {
   return projects.filter((project) => project.status === status);
 };

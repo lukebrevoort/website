@@ -4,7 +4,7 @@ export const sgaFinancePack: KnowledgePack = {
   slug: "sga-finance",
   title: "SGA Finance Platform",
   summary:
-    "A document-automation platform for Stevens SGA Finance that turns CampusGroups exports into review-ready weekly spreadsheets and Senate-ready budget-request presentations — now handling over $2.5M.",
+    "A document-automation platform for Stevens SGA Finance that turns CampusGroups exports into review-ready weekly spreadsheets and Senate-ready budget-request presentations, supporting oversight of $2.3M in funding.",
   purpose:
     "Remove manual spreadsheet and slide labor from SGA Finance by converting CampusGroups exports into review-ready weekly spreadsheets and Senate-ready budget-request presentations automatically, so finance review happens on numbers instead of formatting.",
   intendedUser:
@@ -26,7 +26,7 @@ export const sgaFinancePack: KnowledgePack = {
     { decision: "Web app over a scheduled batch job", rationale: "Finance review cadence varies; an operator-run web flow gives control over when outputs are produced." },
     { decision: "Next.js + Vercel hosting", rationale: "Fast delivery and simple access for an internal university tool." },
   ],
-  status: "Completed and working — in production use for Stevens SGA Finance, handling over $2.5M.",
+  status: "Stevens SGA Finance uses the platform to prepare reports for oversight of $2.3M in funding.",
   limitations: [
     "CampusGroups-specific input format; a different export schema would require mapping changes.",
     "Output fidelity is bounded by the Google Sheets/Slides APIs; highly custom layouts may not be fully automatable.",
@@ -36,13 +36,13 @@ export const sgaFinancePack: KnowledgePack = {
   technologies: ["Next.js", "TypeScript", "Vercel", "Google Sheets", "Google Slides", "Automation"],
   links: [
     { label: "Source", url: "https://github.com/lukebrevoort/sga-finance-platform" },
-    { label: "Demo", url: "https://sga-finance-platorm.vercel.app" },
+    { label: "Demo", url: "https://sga-finance.vercel.app/" },
   ],
   visualVocabulary: [
     { token: "Primary green", usage: "Finance, approval, healthy balances", value: "#16a34a" },
     { token: "Near-black accent", usage: "Senate/formal documents, structure", value: "#0f172a" },
     { token: "Document-generation motif", usage: "Depict one input (CampusGroups export) fanning into two outputs (Sheets + Slides)" },
-    { token: "Dollar/money glyph", usage: "Represent the $2.5M+ scale handled by the platform" },
+    { token: "Dollar/money glyph", usage: "Show the $2.3M funding scope that SGA oversees" },
   ],
   diagramPatterns: [
     {
@@ -59,14 +59,14 @@ export const sgaFinancePack: KnowledgePack = {
     },
     {
       name: "Scale annotation",
-      description: "The platform is annotated as handling over $2.5M, emphasizing production use over a demo.",
-      nodes: ["SGA Finance Platform", "$2.5M+ handled", "Weekly reviews", "Senate budget decks"],
+      description: "Show how the reports support oversight of $2.3M in funding.",
+      nodes: ["SGA Finance Platform", "SGA oversees $2.3M", "Weekly reviews", "Senate budget decks"],
       style: "A central platform node with a scale annotation and its two outputs.",
     },
   ],
   relationships: [],
   followUpQA: [
-    { question: "Is this actually used?", answer: "Yes — it is in production for Stevens SGA Finance and handles over $2.5M." },
+    { question: "Is this actually used?", answer: "Yes. Stevens SGA Finance uses the reports to support oversight of $2.3M in funding." },
     { question: "Where does the data come from?", answer: "CampusGroups exports — the platform replaces the manual copy-paste/format step that used to turn them into review spreadsheets." },
     { question: "Why Google Sheets and Slides?", answer: "SGA already worked in Google Workspace; generating into Sheets and Slides meets reviewers where they are instead of forcing a new tool." },
     { question: "Is the source public?", answer: "Yes — on GitHub at github.com/lukebrevoort/sga-finance-platform, with a demo deployment on Vercel." },
